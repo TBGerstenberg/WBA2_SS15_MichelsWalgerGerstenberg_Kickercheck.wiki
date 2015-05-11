@@ -12,11 +12,36 @@ Beim wöchentlichen Kickerturnier werden Punktetabellen auf Papier geführt, die
 Wäre es nicht praktisch könnte Tobi schon im Zug oder beim Mittagessen checken ob der Kickertisch gerade belegt ist ? Wenn er eine zentrale Anlaufstelle für die Organisation von Matches oder ganzen Turnieren hätte und jederzeit seinen Stand in der Tabelle abrufen könnte?
 Mit Kickercheck könnte Tobi von seinem Smartphone aus Partner für Matches zwischen den Vorlesungen suchen  ohne den Tisch aufzusuchen, Turniere könnten dezentral organisiert und Punktestände mobil eingesehen werden. Über Spielerrankings könnten Matches auf die Fähigkeiten der Spieler abgestimmt werden. 
 
-**Funktionen:**
-* Check ob Kicker belegt ist 
-* Check ob noch Plätze frei sind
-* Anmeldung/Organisation für Turniere 
-* Vorhalten von Tabellen und Spielerrankings 
+**Dienstgeber** 
+*Bereitstellen der Belegungssituation des Kickertischs
+*Verwaltung von Spielen 
+*Erstellen von Spielstatistiken 
+*Verwaltung von Turnieren
+*Turnierplan erstellen 
+*Turnierplan anpassen 
+*Erstellen von Turnierstatistiken 
+*Statisitiken bereitstellen 
+*Erstellen von Spielerstatisiken 
+*Verwaltung von Herausforderungen 
+*Spielerranking erstellen 
+*Saisoninformation bereitstellen
+
+**Dienstnutzer**
+*Check der Belegungssituation des Kickertischs
+*Belegungssituation ändern (Spielerzahl ändert sich, Jemand fordert den Tisch)
+*Ein Spiel anlegen 
+*Einem Spiel beitreten 
+*Ein Spiel absagen 
+*Abruf von Statistiken eines Spiels 
+*Ein Turnier anlegen 
+*einem Turnier beitreten 
+*Turnierteilnahme widerrufen 
+*Turnierergebnisse abrufen
+*Spielerprofil anlegen
+*Spieler herausfordern
+*Spielerranking abrufen 
+*Saisoninformation abrufen 
+*Spielerprofil abrufen 
 
 
 
