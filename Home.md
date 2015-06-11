@@ -86,11 +86,11 @@ Als solche wurden betrachtet:
 Die Ressource Bentuzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
 
 * **GET**: 
-Es muss kein Content Type im request angegeben werden, der Server antwortet mit einer maschinenlesbaren Repräsentation (application/xml) , falls dies ein vom Client gemäß dem gesendeten Accept-header akzeptierter content type ist. 
+Liefert eine Repräsentation eines Benutzers 
 * **POST**: 
-Eine neue Instanz der Benutzerressource wird im System erzeugt. Bei Erfolg wird eine XML-Repräsentation der neu erzeugten Ressource sowie seine serverseitig generierte URI im Location-Feld des headers zurückgesendet. 
+Eine neue Instanz der Benutzerressource wird im System erzeugt. Bei Erfolg wird eine Repräsentation der neu erzeugten Ressource sowie seine serverseitig generierte URI im Location-Feld des headers zurückgesendet. 
 * **PUT**: 
-Der Client schickt eine vollständige Repräsentation der Ressource mit Content-Type application/xml und Server schickt Content Type 200 wenn Daten erfolgreich geändert wurden (text/html).
+Der Client schickt eine vollständige Repräsentation der Ressource , die Änderungen werden durchgeführt und der Server antwortet mit einer geänderten Repräsentation .
 * **DELETE**:
 Kein Content-Type vom Client gesendet. Server antwortet mit Statuscode 202 um zu zeigen dass die Anfrage verstanden wurde. Der Benutzer mit der über das Template spezifizierten ID wird aus dem System entfernt.  
 
@@ -99,14 +99,14 @@ Jedes Match kennt seine Spieler, seinen Austragungsort, Datum und Uhrzeit der Au
 
 Die Ressource Match soll primär eine Verabredung zum spielen darstellen. 
 Es gibt unterschiedliche Ausprägungen einer solchen Verabredung, es muss immer mindestens ein Spieler, ein Austragungsort sowie eine Uhrzeit und ein Datum angegeben werden. 
-Datum und Uhrzeit eines Matches werden nicht als Subressourcen modelliert, denn die Änderung dieser Information ändert den Kern der Ressource, daher wird bei einer Änderungsoperation die gesamte XML-Datenstruktur der Matchrepräsentation übertragen. Es wird nicht davon ausgegangen  dass diese Information frequent geändert wird.
+Datum und Uhrzeit eines Matches werden nicht als Subressourcen modelliert, denn die Änderung dieser Information ändert den Kern der Ressource, daher wird bei einer Änderungsoperation dieser Information die gesamte Datenstruktur der Matchrepräsentation übertragen. Es wird nicht davon ausgegangen  dass diese Information frequent geändert wird.
 Es wird sichergestellt, dass ein Match entweder aus 2 oder 4 Mitspielern besteht, damit sein Ergebnis in die  Spielerstatistiken eingehen kann. 
 Wird ein Match in einem Zeitintervall von einer Stunde nicht vollendet (ein Spieler erreicht 6 Punkte) wird es automatisch aus dem System entfernt und geht nicht in die Spielerstatistiken ein.
 
 Sonderfall : 
 Ein Match muss vorzeitig abgebrochen werden : Beide Parteien bekommen die Möglichkeit zu bestätigen ,dass das Match nicht gewertet werden soll . Wenn nur eine Partei abbricht wird das  Spiel als Niederlage für diese Partei gewertet. 
 
-GET: Es muss kein Content Type im request angegeben werden, der Server antwortet mit einer maschinenlesbaren Repräsentation (application/xml) , falls dies ein vom Client gemäß dem gesendeten Accept-header akzeptierter content type ist. Die Repräsentation eines Matches enthält (sofern bereits bekannt) Links auf seine Teilnehmer (Benutzerressourcen) , seinen Austragungsort (Standortressource) seinen aktuellen Spielstand.
+GET: Es muss kein Content Type im request angegeben werden,  , falls dies ein vom Client gemäß dem gesendeten Accept-header akzeptierter content type ist. Die Repräsentation eines Matches enthält (sofern bereits bekannt) Links auf seine Teilnehmer (Benutzerressourcen) , seinen Austragungsort (Standortressource) seinen aktuellen Spielstand.
 PUT: Die Daten eines Matches können bis zu seinem angegebenen Beginnzeitpunkt geändert werden. Teilnehmer ,Standort , Datum und Uhrzeit können so beliebig verändert werden. 
 POST: Das Anlegen eines Matches erfordert die Angabe seines geplanten Anstoßzeitpunkts (Datum + Uhrzeit) sowie seines Austragungsorts. Es wird eine Instanz der Matchressource ohne Teilnehmer  und mit einem Placeholder-Spielstand von  X – X erzeugt.
 DELETE: Ein Match kann bis zu seinem Beginn abgesagt werden. Diese Absage ist vom Matchersteller auszuführen. 
@@ -147,6 +147,28 @@ POST: Erzeugt eine Kickertischressource im System und fuegt sie der Lokalitaet m
 DELETE: Entfernt einen Kickertisch aus dem System und der Repräsentation der Lokalitaet zu der er gehört. 
 
 Template : /Lokalitaet/{LokalitaetId}/Kickertisch
+
+**under construction**
+
+| Ressoure | Verb | URI Template | Semantik                                                           
+| -------- | ------ | ------------ | ------------------------------------------------------------------------------|
+| Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers                   |
+|          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden                                                                                  |
+|          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten                                                          |
+|          | DELETE | /Benutzer/{BenutzerId} | Löschen eines Benutzers aus dem System                              | 
+| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalitaet in der es stattfindet                                                          |
+|          | PUT    | /Match/{MatchId} | Aendert die Informationen eines Matches , wenn es noch nicht begonnen hat |
+|          | POST   | /Match           | Legt ein Match mit den Informationen Anstoßzeitpunkt und einem Link auf einen bestehenden Kickertisch als Austragungsort an , Optional können seine Teilnehmer über Links auf bestehende Benutzer angegeben werden. Die Repräsentation einer Matchressource enthält einen Link auf seine Subressource Spielstand                                                                                                         |
+|          | DELETE | /Match/{MatchId} | Löscht ein Match , wenn es noch nicht begonnen hat                        |
+ 
+              
+                                                              
+
+
+
+
+
+
 
 Ressource Account (Wird zunächst ausgespart)
 Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource  
