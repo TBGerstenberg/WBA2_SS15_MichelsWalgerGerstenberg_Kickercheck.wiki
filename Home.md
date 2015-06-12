@@ -168,13 +168,13 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 **Link Relations**
 
 Benutzer **->**  
-Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand 
+Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
 Lokalität **->** [1..n] Kickertische
 Turnier **->** n - Matches
 
-** Aus Zeitgründen zunächst ausgespart **
+**Aus Zeitgründen zunächst ausgespart**
 
-** Ressource Account **
+**Ressource Account**
 Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource. 
 E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden. Welches Authentifizierungsverfahren am günstigsten für diese Anwendungsdomäne ist wird zunächst nicht näher beleuchtet.
 
