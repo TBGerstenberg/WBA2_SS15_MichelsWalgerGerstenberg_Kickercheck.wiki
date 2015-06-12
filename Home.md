@@ -111,43 +111,48 @@ POST: Das Anlegen eines Matches erfordert die Angabe seines geplanten Anstoßzei
 DELETE: Ein Match kann bis zu seinem Beginn abgesagt werden. Diese Absage ist vom Matchersteller auszuführen. 
 Liegt der Zeitpunkt des Löschens in der Vergangenheit liefert der Server einen 405 – Operation not allowed und liefert im Headerfeld „Allow“ die erlaubten Verben.
 
-Subressource Spielstand: 
+**Subressource Spielstand**: 
 Der aktuelle Spielstand eines Matches wird als dessen Subressource modelliert, da dieser bei jedem Tor aktualisiert werden soll. Damit wird vermieden, dass jedes mal eine vollständige Repräsentation eines Matches an den Server übertragen werden muss, wenn diese Information geändert werden soll. Da ein Spielstand ohne sein zugehöriges Match keine Semantik besäße, ist ein Spielstand nicht als eigenständige Ressource modelliert.  Alternativ wäre für diesen Anwendungsfall die Verwendung des Verbes PATCH sinnvoll gewesen, das nur den veränderten Teil eines Datenobjekts übermittelt. 
 
-GET- Liefert die Repräsentation eines Spielstands , diese ist der gängigen Punktedarstellung im Fußball nachempfunden Beispiel:Heißt das Match Team1 vs Team2 bedeutet 4:2  , dass Team1 mit 2 Toren in Führung liegt. 
-PUT – Ändert den Zustand eines Spielstandes , und liefert eine Repräsentation des Zugehörigen Matches mit dem neuen Spielstand zurück
-
-Ressource Turnier : 
+**Ressource Turnier** : 
 Ein Turnier ist eine geregelte Abfolge von Matches.
 Die Attribute eines Turniers sind seine Teilnehmerzahl (immer eine Gerade Anzahl) , sein Typ  (Turniere mit Gruppenphase , reine K.O Turniere , evtl. besondere Modi ) ,sein Austragungszeitraum sowie ein Sichtbarkeitsmodifikator um private Turniere zu ermöglichen.
 Ein Turnier verweist auf mehrere Match-Ressourcen. 
 Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
 Für jedes Turnier werden über die teilnehmenden Benutzer Statistiken wie ein durchschn. Spielerniveau ermittelt. Wenn ein Benutzer ein Turnier anlegen will, spezifiziert er den Turniertyp, die Spielerzahl und den Sichtbarkeitsmodifikator , das Turnier wird dann mit leeren Matches (ohne Teilnehmer) angelegt.
 
-GET: Liefert eine Repräsentation eines Turniers, beinhaltet Links zu allen hinzugefügten Matches.
-PUT: Ändern eines Turniers, Teilnehmerzahl , Typ , Sichtbarkeitsmodifikator können verändert werden , solang das Turnier noch nicht begonnen hat
-POST: Erzeugt eine Turnierressource im System und liefert gemäß dem spezifizierten Turniertyp eine Repräsentation mit N Slots für seine Matches 
-
-Ressource Lokalitaet: 
+**Ressource Lokalitaet**: 
 Eine Lokalität ist ein Ort, der mind. Einen Kickertisch im System zur Verfügung stellen will. Sie ist identifiziert durch ihre Adresse,  einen Namen und evtl. eine Beschreibung der Lokalität. Jede Lokalität hat mindestens einen Kickertisch als Subressource.  Jeder registrierte Nutzer hat die Möglichkeit eine Lokalität im System anzulegen. 
 Die Ressource Lokalitaet wurde nicht als einfache Adresse eines Kickertischs modelliert, da der Charakter des Tischkickersports auf Geselligkeit unter den Spielern beruht, und daher zusätzliche Information über das Umfeld des Kickertisches, beispielsweise in einer Kneipe, interessant ist.Diese Zusatzinformation wurde semantisch nicht zu der Ressource Kickertisch gezaehlt, was die Einführung einer Zusatzressource notwendig machte. 
 
-GET: Es muss kein Content Type im request angegeben werden, der Server antwortet mit einer maschinenlesbaren Repräsentation (application/xml) , falls dies ein vom Client gemäß dem gesendeten Accept-header akzeptierter content type ist. Die Repräsentation einer Lokalitaet enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen.
-PUT: Adresse, Name oder Beschreibung einer Lokalitaet können verändert werden.
-POST: Erzeugt eine neue Lokalitaet im System mit den Attributen Adresse,Name und Beschreibung. Die Subressource Kickertisch wird zunächst nicht erzeugt , sondern mit einem nachtreaglichen POST auf der Kickertischressource einem Standort zugeordnet. 
-Ein erfolgreiches POST liefert eine Repräsentation der angelegten Ressource zurück
-DELETE: Der Benutzer, der eine Lokalitaet angelegt hat verfügt über das Recht sie aus dem System zu löschen 
-
-Ressource Tisch: 
+**Ressource Kickertisch**: 
 Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sein Hersteller / Typ sowie ein kurzer Kommentar zu dessen Zustand.
 
-PUT : Aendert das Attribut „Zustand“ eines Kickertischs , der Hersteller und Typ des Tisches kann nicht verändert werden
-POST: Erzeugt eine Kickertischressource im System und fuegt sie der Lokalitaet mit der angegebenen LokalitaetId hinzu. Liefert eine Repräsentation der Lokalität , der der Tisch hinzugefügt wurde zurück 
-DELETE: Entfernt einen Kickertisch aus dem System und der Repräsentation der Lokalitaet zu der er gehört. 
-
-Template : /Lokalitaet/{LokalitaetId}/Kickertisch
-
 **under construction**
+
+**Allgemeine Geschäftslogik** : 
+
+* **GET** : 
+* **PUT** :
+* **POST** : 
+* **DELETE** : Kann nur vom Ersteller einer Ressource durchgeführt werden 
+
+**Statuscodes**
+
+| Vorfall | Statuscode | spez. Headerinhalte |
+| ------- | ---------- | ------------------- |
+| Erfolgreiches Anlegen einer Ressource durch POST | 201 - Created | Location(URI der neuen Ressource) |
+| Erfolgreiches Abrufen einer Repräsentation durch GET | 200 - OK | --- |
+| Erfolgreiches Ändern einer Ressource durch PUT | 200 - OK | --- |
+| Erfolgreiches Löschen einer Ressource durch DELETE | 204 - No Content | --- |
+| Ein Client versucht ohne sich authentifiziert zu haben die eine PUT,POST oder DELETE Operation auszuführen | 401 - Unauthorized | Authenticate mit gewuenschtem Authentifizierungsverfahren |
+| Ein Client stellt eine Anfrage mit einem nicht unterstützten Content type | 406 - Not Acceptable | Content-Type(Unterstützter Content Type) |
+| Ein Client stellt eine Anfrage auf eine URI auf die er trotz Authentifizierung keine Zugriffsrechte hat | 403 - Forbidden | --- |
+| Ein Client versucht Matches oder Turniere zu modifizieren ,deren Anstoßzeitpunkt in der Vergangenheit liegt | 405 - Method not allowed | Allow(Erlaubte Verben) | 
+
+
+
+**Spezifikation der HTTP Verben und ihrer Semantik**
 
 | Ressoure | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
 | -------- | ------ | ------------ | -------------------------------------------------------------------- | --- | --- |
@@ -171,7 +176,7 @@ Template : /Lokalitaet/{LokalitaetId}/Kickertisch
 |           | DELETE | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Entfernt einen Kickertisch aus dem System und der Repräsentation der zugehörigen Lokalität | - | - |
 | Turnier | GET | /Turniere/Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen | - | - |
 |         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | - | - |
-|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an | - | - |
+|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | - | - |
 |         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | - | 
  
 
