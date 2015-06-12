@@ -167,10 +167,10 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
  
 **Link Relations**
 
-Benutzer **->**  
-Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
-Lokalität **->** [1..n] Kickertische
-Turnier **->** n - Matches
+* Benutzer **->**
+* Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
+* Lokalität **->** [1..n] Kickertische
+* Turnier **->** n - Matches
 
 **Aus Zeitgründen zunächst ausgespart**
 
