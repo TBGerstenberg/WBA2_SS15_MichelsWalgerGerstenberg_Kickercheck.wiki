@@ -64,7 +64,7 @@ Der Kickercheck Webservice soll so web-friendly wie möglich gestaltet werden. B
 
 **Disclaimer**
 
-Es wird die Annahme getroffen dass alle Nutzer des Kickers die App benutzen und das System nicht missbrauchen. Es wird grundsätzlich von seinem fairen Sportsgeist bei der Austragung der Matches ausgegangen. Maßnahmen zum Schutz gegen Missbrauch oder Angriffen übersteigen den Rahmen dieser Veranstaltung. 
+Es wird die Annahme getroffen, dass alle Spieler die App benutzen und das System nicht missbrauchen. Es wird grundsätzlich von seinem fairen Sportsgeist bei der Austragung der Matches ausgegangen, angemeldete Matches werden in der Regel auch gespielt und alle Spieler haben ein Interesse an erfolgreicher Organisation von Matches und Turnieren. Maßnahmen zum Schutz gegen Missbrauch oder Angriffen übersteigen den Rahmen der diesem Projekt zugrundeliegenden Veranstaltung. 
 Auch die Authentifizierung eines Nutzers, beispielsweise durch Session Cookies wird zunächst als gegeben betrachtet. Die  Entscheidung das System als Webservice im REST-Stil und unter Verwendung des HTTP und seiner Verben zu implementieren ist Teil der Aufgabenstellung. 
 
 **Rechte**
@@ -77,65 +77,51 @@ Bevor eine geeignete Form der systeminternen Datenhaltung gewählt wurde, musste
 Als solche wurden betrachtet: 
 * Overhead – Wie groß ist der Unterschied des zu übertragenen Overheads bei Client-Server Interaktionen? 
 * Flexibilität – In wieweit lässt sich die gewählte Form auf unterschiedliche Anwendungsbereiche ausweiten? 
-* Skalierbarkeit – Geht man von einigen tausend oder mehr Nutzern aus, die das System gleichzeitig nutzen wollen, welche Alternative bietet bessere Eigenschaften bezüglich Prüfbarkeit , Sicherheit , Performance ? Welche Alternative zeigt die besseren Eigenschaften bezüglich Kompabilität? 
-* Wartbarkeit – Welche Form der Datenhaltung ist auf Entwickler und Administratorseite besser erweiterbar? 
+* Skalierbarkeit – Geht man von einigen tausend oder mehr Nutzern aus, die das System gleichzeitig nutzen wollen, welche Alternative bietet bessere Eigenschaften bezüglich Überprüfbarkeit , Sicherheit , Performance ? Welche Alternative zeigt die besseren Eigenschaften bezüglich Kompatibilität? 
+* Wartbarkeit – Welche Form der Datenhaltung ist auf Entwickler;- und Administratorseite besser erweiterbar? 
 * Hypermedia support – Es muss eine Form der Datenkodierung gewählt werden, die die Angabe von Hyperlinks mit semantischer Zusatzinformation unterstützt. 
 
 **Ressource Benutzer**
-Die Ressource Bentuzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
-
-* **GET**: 
-
-* **POST**: 
-Eine neue Instanz der Benutzerressource wird im System erzeugt. Bei Erfolg wird eine Repräsentation der neu erzeugten Ressource sowie seine serverseitig generierte URI im Location-Feld des headers zurückgesendet. 
-* **PUT**: 
-Der Client schickt eine vollständige Repräsentation der Ressource , die Änderungen werden durchgeführt und der Server antwortet mit einer geänderten Repräsentation .
-* **DELETE**:
-Kein Content-Type vom Client gesendet. Server antwortet mit Statuscode 202 um zu zeigen dass die Anfrage verstanden wurde. Der Benutzer mit der über das Template spezifizierten ID wird aus dem System entfernt.  
+Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
 
 **Ressource Match** 
-Jedes Match kennt seine Spieler, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen identifiziert , der Standort ebenfalls als Link auf eine Standort-Ressource. Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert, sodass Änderungen mittels PUT ohne Übertragung der gesamten Matchressource stattfinden können.
+Jedes Match kennt seine Spieler, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource. Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert.So können Änderungen mittels PUT ohne Übertragung der gesamten Datenstruktur einer Matchressource stattfinden.
 
 Die Ressource Match soll primär eine Verabredung zum spielen darstellen. 
 Es gibt unterschiedliche Ausprägungen einer solchen Verabredung, es muss immer mindestens ein Spieler, ein Austragungsort sowie eine Uhrzeit und ein Datum angegeben werden. 
-Datum und Uhrzeit eines Matches werden nicht als Subressourcen modelliert, denn die Änderung dieser Information ändert den Kern der Ressource, daher wird bei einer Änderungsoperation dieser Information die gesamte Datenstruktur der Matchrepräsentation übertragen. Es wird nicht davon ausgegangen  dass diese Information frequent geändert wird.
-Es wird sichergestellt, dass ein Match entweder aus 2 oder 4 Mitspielern besteht, damit sein Ergebnis in die  Spielerstatistiken eingehen kann. 
+Datum und Uhrzeit eines Matches werden nicht als Subressourcen modelliert, da dies die Kerninformation eines Matches (Verabredung) darstellt. Es wird außerdem nicht davon ausgegangen  dass diese Information frequent geändert wird.
+Es wird sichergestellt, dass ein Match entweder aus 2 oder 4 Mitspielern besteht, damit sein Ergebnis repräsentativ für die Berechnung einer Spielerstatistik ist. 
 Wird ein Match in einem Zeitintervall von einer Stunde nicht vollendet (ein Spieler erreicht 6 Punkte) wird es automatisch aus dem System entfernt und geht nicht in die Spielerstatistiken ein.
 
-Sonderfall : 
+_Sonderfall :_
 Ein Match muss vorzeitig abgebrochen werden : Beide Parteien bekommen die Möglichkeit zu bestätigen ,dass das Match nicht gewertet werden soll . Wenn nur eine Partei abbricht wird das  Spiel als Niederlage für diese Partei gewertet. 
 
-GET: Es muss kein Content Type im request angegeben werden,  , falls dies ein vom Client gemäß dem gesendeten Accept-header akzeptierter content type ist. Die Repräsentation eines Matches enthält (sofern bereits bekannt) Links auf seine Teilnehmer (Benutzerressourcen) , seinen Austragungsort (Standortressource) seinen aktuellen Spielstand.
-PUT: Die Daten eines Matches können bis zu seinem angegebenen Beginnzeitpunkt geändert werden. Teilnehmer ,Standort , Datum und Uhrzeit können so beliebig verändert werden. 
-POST: Das Anlegen eines Matches erfordert die Angabe seines geplanten Anstoßzeitpunkts (Datum + Uhrzeit) sowie seines Austragungsorts. Es wird eine Instanz der Matchressource ohne Teilnehmer  und mit einem Placeholder-Spielstand von  X – X erzeugt.
-DELETE: Ein Match kann bis zu seinem Beginn abgesagt werden. Diese Absage ist vom Matchersteller auszuführen. 
-Liegt der Zeitpunkt des Löschens in der Vergangenheit liefert der Server einen 405 – Operation not allowed und liefert im Headerfeld „Allow“ die erlaubten Verben.
+_Möglicher Status eines Matches :_ 
+* vor_beginn (Anstoßzeitpunkt liegt in der Zukunft)
+* aktiv (Anstoßzeitpunkt liegt in der Vergangenheit)
+* abgebrochen (Die Spieler bestätigen einen Spielabbruch)
+* beendet (Ein Team erreicht 6 Punkte)
 
-**Subressource Spielstand**: 
+**Subressource Spielstand**:
+ 
 Der aktuelle Spielstand eines Matches wird als dessen Subressource modelliert, da dieser bei jedem Tor aktualisiert werden soll. Damit wird vermieden, dass jedes mal eine vollständige Repräsentation eines Matches an den Server übertragen werden muss, wenn diese Information geändert werden soll. Da ein Spielstand ohne sein zugehöriges Match keine Semantik besäße, ist ein Spielstand nicht als eigenständige Ressource modelliert.  Alternativ wäre für diesen Anwendungsfall die Verwendung des Verbes PATCH sinnvoll gewesen, das nur den veränderten Teil eines Datenobjekts übermittelt. 
 
 **Ressource Turnier** : 
+
 Ein Turnier ist eine geregelte Abfolge von Matches.
 Die Attribute eines Turniers sind seine Teilnehmerzahl (immer eine Gerade Anzahl) , sein Typ  (Turniere mit Gruppenphase , reine K.O Turniere , evtl. besondere Modi ) ,sein Austragungszeitraum sowie ein Sichtbarkeitsmodifikator um private Turniere zu ermöglichen.
 Ein Turnier verweist auf mehrere Match-Ressourcen. 
 Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
 Für jedes Turnier werden über die teilnehmenden Benutzer Statistiken wie ein durchschn. Spielerniveau ermittelt. Wenn ein Benutzer ein Turnier anlegen will, spezifiziert er den Turniertyp, die Spielerzahl und den Sichtbarkeitsmodifikator , das Turnier wird dann mit leeren Matches (ohne Teilnehmer) angelegt.
 
-**Ressource Lokalitaet**: 
+**Ressource Lokalität**:
+ 
 Eine Lokalität ist ein Ort, der mind. Einen Kickertisch im System zur Verfügung stellen will. Sie ist identifiziert durch ihre Adresse,  einen Namen und evtl. eine Beschreibung der Lokalität. Jede Lokalität hat mindestens einen Kickertisch als Subressource.  Jeder registrierte Nutzer hat die Möglichkeit eine Lokalität im System anzulegen. 
-Die Ressource Lokalitaet wurde nicht als einfache Adresse eines Kickertischs modelliert, da der Charakter des Tischkickersports auf Geselligkeit unter den Spielern beruht, und daher zusätzliche Information über das Umfeld des Kickertisches, beispielsweise in einer Kneipe, interessant ist.Diese Zusatzinformation wurde semantisch nicht zu der Ressource Kickertisch gezaehlt, was die Einführung einer Zusatzressource notwendig machte. 
+Die Ressource Lokalität wurde nicht als einfache Adresse eines Kickertischs modelliert, da der Charakter des Tischkickersports auf Geselligkeit unter den Spielern beruht und daher zusätzliche Information über das Umfeld des Kickertischs, beispielsweise in einer Kneipe, interessant ist.Diese Zusatzinformation wurde semantisch nicht zu der Ressource Kickertisch gezählt, was die Einführung einer Zusatzressource notwendig machte. 
 
 **Ressource Kickertisch**: 
+
 Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sein Hersteller / Typ sowie ein kurzer Kommentar zu dessen Zustand.
-
-**under construction**
-
-**Allgemeine Geschäftslogik** : 
-
-* **GET** : 
-* **PUT** :
-* **POST** : 
-* **DELETE** : Kann nur vom Ersteller einer Ressource durchgeführt werden 
 
 **Statuscodes**
 
@@ -145,7 +131,7 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 | Erfolgreiches Abrufen einer Repräsentation durch GET | 200 - OK | --- |
 | Erfolgreiches Ändern einer Ressource durch PUT | 200 - OK | --- |
 | Erfolgreiches Löschen einer Ressource durch DELETE | 204 - No Content | --- |
-| Ein Client versucht ohne sich authentifiziert zu haben die eine PUT,POST oder DELETE Operation auszuführen | 401 - Unauthorized | Authenticate mit gewuenschtem Authentifizierungsverfahren |
+| Ein Client versucht ohne sich authentifiziert zu haben die eine PUT,POST oder DELETE Operation auszuführen | 401 - Unauthorized | Authenticate mit gewünschtem Authentifizierungsverfahren |
 | Ein Client stellt eine Anfrage mit einem nicht unterstützten Content type | 406 - Not Acceptable | Content-Type(Unterstützter Content Type) |
 | Ein Client stellt eine Anfrage auf eine URI auf die er trotz Authentifizierung keine Zugriffsrechte hat | 403 - Forbidden | --- |
 | Ein Client versucht Matches oder Turniere zu modifizieren ,deren Anstoßzeitpunkt in der Vergangenheit liegt | 405 - Method not allowed | Allow(Erlaubte Verben) | 
@@ -154,7 +140,7 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 
 **Spezifikation der HTTP Verben und ihrer Semantik**
 
-| Ressoure | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
+| Ressource | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
 | -------- | ------ | ------------ | -------------------------------------------------------------------- | --- | --- |
 | Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | - |
 |          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | - | - |
@@ -166,7 +152,7 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 |          | DELETE | /Match/{MatchId} | Löscht ein Match , wenn es noch nicht begonnen hat |  - | - |
 | Match Subressource Spielstand | GET | /Match/{MatchId}/Spielstand | Liefert eine Repräsentation eines Spielstands , zugehörig zum Match mit der im Template angegebenen MatchId , diese ist der gängigen Punktedarstellung im Fußball nachempfunden Beispiel: Heißt das Match Team1 vs Team2 bedeutet 4:2  , dass Team1 mit 2 Toren in Führung liegt. | - | - |
 |          | PUT | /Match/{MatchId}/Spielstand | Erhöht den Spielstand eines Teams im aktuell ausgetragenen Match um 1 | - | - |
-| Lokalität | GET | /Lokalitaet/{LokalitaetId} | Liefert eine Repräsentation einer Lokalitaet, diese enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen. | - | - |
+| Lokalität | GET | /Lokalitaet/{LokalitaetId} | Liefert eine Repräsentation einer Lokalität, diese enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen. | - | - |
 |           | PUT | /Lokalitaet/{LokalitaetId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | - | - |
 |           | POST | /Lokalitaet | Erzeugt eine Lokalitaet unter Angabe von Name,Kurzbeschreibung, Erzeugt außerdem Platzhalter für mindestens einen Bereitgestellten Kickertisch , der mit einem nachträglichen POST auf die Subressource hinzugefügt wird | - | - |
 |           | DELETE | /Lokalitaet/{LokalitaetId} | Entfernt eine Lokalität samt aller von ihr bereitgestellten Kickertische aus dem System |  - | - |
@@ -179,34 +165,21 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 |         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | - | - |
 |         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | - | 
  
+**Link Relations**
+
+Benutzer **->**  
+Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand 
+Lokalität **->** [1..n] Kickertische
+Turnier **->** n - Matches
+
+** Aus Zeitgründen zunächst ausgespart **
+
+** Ressource Account **
+Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource. 
+E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden. Welches Authentifizierungsverfahren am günstigsten für diese Anwendungsdomäne ist wird zunächst nicht näher beleuchtet.
 
 
- 
-              
-                                                              
 
-
-
-
-
-
-
-Ressource Account (Wird zunächst ausgespart)
-Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource  
-E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden.
-GET: Validieren ob gültige E-Mail und Passwort, daher vom Client als XML übertragen (Content-Type).  Server schickt Dokument in text/html als Content-Type zurück mit Statuscode 200.  Wenn der Client im Accept Header einen nicht unterstützten Content-Type erfodert schickt der Server einen Statuscode 406 (Not Acceptable) zurück. 
-POST: Server schickt Status Code 201 zurück wenn die Eingaben erfolgreich validiert wurden. Server schickt Status Code 400 wenn die Daten nicht vollständig waren. 
-PUT: Server schickt Status Code 204 wenn die Accountdaten erfolgreich modifiziert wurden. Server schickt Status Code 403 wenn die Accountdaten nicht modifiziert werden dürfen. 
-DELETE: Kein Content-Type vom Client gesendet. Server antwortet mit Content Type 202 um zu zeigen dass die Anfrage verstanden wurde. Server antwortet mit Content Type 401 wenn man nicht eingeloggt ist. 
-
-Link Relations
-
-Benutzer () 
-Match ([0..4] Benutzer/Teilnehmer , Lokalität, Spielstand)
-Lokalität ([1..n] Kickertische)
-Turnier (Matches)
-
-Processing Model 
 
 
 
