@@ -142,33 +142,33 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 
 | Ressource | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
 | -------- | ------ | ------------ | -------------------------------------------------------------------- | --- | --- |
-| Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | - |
-|          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | - | - |
-|          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | - | - |
-|          | DELETE | /Benutzer/{BenutzerId} | Löschen eines Benutzers aus dem System | - | - |
-| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalität in der es stattfindet | - | - |
-|          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches , wenn es noch nicht begonnen hat. Es können Datum & Uhrzeit, Teilnehmer sowie Austragungsort verändert werden | - | - |
-|          | POST   | /Match           | Legt ein Match mit den Informationen Anstoßzeitpunkt und einem Link auf einen bestehenden Kickertisch als Austragungsort an , Optional können seine Teilnehmer über Links auf bestehende Benutzer angegeben werden. Die Repräsentation einer Matchressource enthält einen Link auf seine Subressource Spielstand , welche vor Beginn des Matches mit Platzhalterinformation wie Team 1 - - - Team 2 initialisiert wird | - | - |
-|          | DELETE | /Match/{MatchId} | Löscht ein Match , wenn es noch nicht begonnen hat |  - | - |
-| Match Subressource Spielstand | GET | /Match/{MatchId}/Spielstand | Liefert eine Repräsentation eines Spielstands , zugehörig zum Match mit der im Template angegebenen MatchId , diese ist der gängigen Punktedarstellung im Fußball nachempfunden Beispiel: Heißt das Match Team1 vs Team2 bedeutet 4:2  , dass Team1 mit 2 Toren in Führung liegt. | - | - |
-|          | PUT | /Match/{MatchId}/Spielstand | Erhöht den Spielstand eines Teams im aktuell ausgetragenen Match um 1 | - | - |
-| Lokalität | GET | /Lokalitaet/{LokalitaetId} | Liefert eine Repräsentation einer Lokalität, diese enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen. | - | - |
-|           | PUT | /Lokalitaet/{LokalitaetId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | - | - |
-|           | POST | /Lokalitaet | Erzeugt eine Lokalitaet unter Angabe von Name,Kurzbeschreibung, Erzeugt außerdem Platzhalter für mindestens einen Bereitgestellten Kickertisch , der mit einem nachträglichen POST auf die Subressource hinzugefügt wird | - | - |
-|           | DELETE | /Lokalitaet/{LokalitaetId} | Entfernt eine Lokalität samt aller von ihr bereitgestellten Kickertische aus dem System |  - | - |
-| Lokalität Subressource Kickertisch | GET | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Liefert eine Repräsentation aller von der Lokalität mit {LokalitaetId} bereitgestellten Kickertische | - | - |
-|           | PUT | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Ändert die Information über den Zustand des Kickertischs , Attribute wie Hersteller und Typ können nach dem Anlegen nicht verändert werden | - | - |
-|           | POST | /Lokalitaet/{LokalitaetId}/Kickertisch | Legt einen Kickertisch an und fügt seinen Link in die Repräsentation der Lokalität zu dem er gehört | - | - |
-|           | DELETE | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Entfernt einen Kickertisch aus dem System und der Repräsentation der zugehörigen Lokalität | - | - |
-| Turnier | GET | /Turniere/Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen | - | - |
-|         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | - | - |
-|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | - | - |
-|         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | - | 
+| Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | application/xml+atom |
+|          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | application/xml+atom | application/xml+atom |
+|          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | application/xml+atom | application/xml+atom |
+|          | DELETE | /Benutzer/{BenutzerId} | Löschen eines Benutzers aus dem System | - | application/xml+atom |
+| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalität in der es stattfindet | - | application/xml+atom |
+|          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches , wenn es noch nicht begonnen hat. Es können Datum & Uhrzeit, Teilnehmer sowie Austragungsort verändert werden | application/xml+atom | application/xml+atom |
+|          | POST   | /Match           | Legt ein Match mit den Informationen Anstoßzeitpunkt und einem Link auf einen bestehenden Kickertisch als Austragungsort an , Optional können seine Teilnehmer über Links auf bestehende Benutzer angegeben werden. Die Repräsentation einer Matchressource enthält einen Link auf seine Subressource Spielstand , welche vor Beginn des Matches mit Platzhalterinformation wie Team 1 - - - Team 2 initialisiert wird | application/xml+atom | application/xml+atom |
+|          | DELETE | /Match/{MatchId} | Löscht ein Match , wenn es noch nicht begonnen hat | - | application/xml+atom |
+| Match Subressource Spielstand | GET | /Match/{MatchId}/Spielstand | Liefert eine Repräsentation eines Spielstands , zugehörig zum Match mit der im Template angegebenen MatchId , diese ist der gängigen Punktedarstellung im Fußball nachempfunden Beispiel: Heißt das Match Team1 vs Team2 bedeutet 4:2  , dass Team1 mit 2 Toren in Führung liegt. | - | application/xml+atom |
+|          | PUT | /Match/{MatchId}/Spielstand | Erhöht den Spielstand des Teams das die Operation ausführt im aktuell ausgetragenen Match um 1 | - | application/xml+atom |
+| Lokalität | GET | /Lokalitaet/{LokalitaetId} | Liefert eine Repräsentation einer Lokalität, diese enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen. | - | application/xml+atom |
+|           | PUT | /Lokalitaet/{LokalitaetId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | application/xml+atom | application/xml+atom |
+|           | POST | /Lokalitaet | Erzeugt eine Lokalitaet unter Angabe von Name,Kurzbeschreibung, Erzeugt außerdem Platzhalter für mindestens einen Bereitgestellten Kickertisch , der mit einem nachträglichen POST auf die Subressource hinzugefügt wird | application/xml+atom | application/xml+atom |
+|           | DELETE | /Lokalitaet/{LokalitaetId} | Entfernt eine Lokalität samt aller von ihr bereitgestellten Kickertische aus dem System |  - | application/xml+atom |
+| Lokalität Subressource Kickertisch | GET | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Liefert eine Repräsentation aller von der Lokalität mit {LokalitaetId} bereitgestellten Kickertische | - | application/xml+atom |
+|           | PUT | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Ändert die Information über den Zustand des Kickertischs , Attribute wie Hersteller und Typ können nach dem Anlegen nicht verändert werden | application/xml+atom | application/xml+atom |
+|           | POST | /Lokalitaet/{LokalitaetId}/Kickertisch | Legt einen Kickertisch an und fügt seinen Link in die Repräsentation der Lokalität zu dem er gehört | application/xml+atom | application/xml+atom |
+|           | DELETE | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Entfernt einen Kickertisch aus dem System und der Repräsentation der zugehörigen Lokalität | - | application/xml+atom |
+| Turnier | GET | /Turniere/Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen | - | application/xml+atom |
+|         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/xml+atom | application/xml+atom |
+|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | application/xml+atom | application/xml+atom |
+|         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | application/xml+atom | 
  
 **Link Relations**
 
 * Benutzer **->**
-* Match **->** [0..4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
+* Match **->** [2 | 4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
 * Lokalität **->** [1..n] Kickertische
 * Turnier **->** n - Matches
 
