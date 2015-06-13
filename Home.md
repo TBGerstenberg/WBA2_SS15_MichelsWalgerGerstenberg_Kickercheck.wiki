@@ -73,13 +73,17 @@ Wie bereits erwähnt wird bei der Implementierung ein System zur Authentifizieru
 
 **Datenhaltung**
  
-Bevor eine geeignete Form der systeminternen Datenhaltung gewählt wurde, mussten einige non-funktionale Anforderungen beleuchtet werden. 
+Bevor eine geeignete Form der Datenhaltung gewählt wurde, mussten einige non-funktionale Anforderungen beleuchtet werden. 
 Als solche wurden betrachtet: 
 * Overhead – Wie groß ist der Unterschied des zu übertragenen Overheads bei Client-Server Interaktionen? 
 * Flexibilität – In wieweit lässt sich die gewählte Form auf unterschiedliche Anwendungsbereiche ausweiten? 
 * Skalierbarkeit – Geht man von einigen tausend oder mehr Nutzern aus, die das System gleichzeitig nutzen wollen, welche Alternative bietet bessere Eigenschaften bezüglich Überprüfbarkeit , Sicherheit , Performance ? Welche Alternative zeigt die besseren Eigenschaften bezüglich Kompatibilität? 
 * Wartbarkeit – Welche Form der Datenhaltung ist auf Entwickler;- und Administratorseite besser erweiterbar? 
 * Hypermedia support – Es muss eine Form der Datenkodierung gewählt werden, die die Angabe von Hyperlinks mit semantischer Zusatzinformation unterstützt. 
+
+Vorgeschlagenes Format : Atom Syndicate Format (siehe Quellverweise für mehr Information) - Ausführliche Begründung folgt  
+
+
 
 **Ressource Benutzer**
 Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
@@ -127,8 +131,8 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 
 | Vorfall | Statuscode | spez. Headerinhalte |
 | ------- | ---------- | ------------------- |
-| Erfolgreiches Anlegen einer Ressource durch POST | 201 - Created | Location(URI der neuen Ressource) |
-| Erfolgreiches Abrufen einer Repräsentation durch GET | 200 - OK | --- |
+| Erfolgreiches Anlegen einer Ressource durch POST | 201 - Created | Location:URI der neuen Ressource |
+| Erfolgreiches Abrufen einer Repräsentation durch GET | 200 - OK | Cache-Control:Für die Ressource angemessene Caching Dauer |
 | Erfolgreiches Ändern einer Ressource durch PUT | 200 - OK | --- |
 | Erfolgreiches Löschen einer Ressource durch DELETE | 204 - No Content | --- |
 | Ein Client versucht ohne sich authentifiziert zu haben die eine PUT,POST oder DELETE Operation auszuführen | 401 - Unauthorized | Authenticate mit gewünschtem Authentifizierungsverfahren |
@@ -177,6 +181,11 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 **Ressource Account**
 Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource. 
 E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden. Welches Authentifizierungsverfahren am günstigsten für diese Anwendungsdomäne ist wird zunächst nicht näher beleuchtet.
+
+**Quellenverweise** : 
+Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
+Atom Syndicate Format : https://ietf.org/rfc/rfc4287
+
 
 
 
