@@ -89,7 +89,7 @@ Vorgeschlagenes Format : Atom Syndicate Format (siehe Quellverweise für mehr In
 Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
 
 **Ressource Match** 
-Jedes Match kennt seine Spieler, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource. Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert.So können Änderungen mittels PUT ohne Übertragung der gesamten Datenstruktur einer Matchressource stattfinden.
+Jedes Match kennt seine Teilnehmer, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen (`<atom:link title="Teilnehmer" rel="http://www.kickercheck.de/rels/Benutzer"`) identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource(`<atom:link title="Austragungsort" rel="http://www.kickercheck.de/rels/Lokalitaet" href=kickercheck.de/Lokalitaet/{LokalitaetId}/>`). Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert `<atom:link title="Spielstand" rel="http://www.kickercheck.de/rels/Spielstand" href=kickercheck.de/Match/{MatchId}/Spielstand >`.So können Änderungen mittels PUT ohne Übertragung der gesamten Datenstruktur einer Matchressource stattfinden.
 
 Die Ressource Match soll primär eine Verabredung zum spielen darstellen. 
 Es gibt unterschiedliche Ausprägungen einer solchen Verabredung, es muss immer mindestens ein Spieler, ein Austragungsort sowie eine Uhrzeit und ein Datum angegeben werden. 
@@ -113,9 +113,9 @@ Der aktuelle Spielstand eines Matches wird als dessen Subressource modelliert, d
 **Ressource Turnier** : 
 
 Ein Turnier ist eine geregelte Abfolge von Matches.
-Die Attribute eines Turniers sind seine Teilnehmerzahl (immer eine Gerade Anzahl) , sein Typ  (Turniere mit Gruppenphase , reine K.O Turniere , evtl. besondere Modi ) ,sein Austragungszeitraum sowie ein Sichtbarkeitsmodifikator um private Turniere zu ermöglichen.
-Ein Turnier verweist auf mehrere Match-Ressourcen. 
-Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
+Die Attribute eines Turniers sind seine Teilnehmerzahl (immer eine Gerade Anzahl) , sein Typ  (Turniere mit Gruppenphase , reine K.O Turniere , evtl. besondere Modi ) ,sein Austragungszeitraum. Außerdem kann für ein Turnier ein Sichtbarkeitsmodifikator gesetzt werden um private Turniere zu ermöglichen.
+Ein Turnier verweist auf mehrere Match-Ressourcen 
+`<atom:link title="Match" rel="http://www.kickercheck.de/rels/match" href="http://www.kickercheck.de/Turnier/{TurnierId}"/>`
 Für jedes Turnier werden über die teilnehmenden Benutzer Statistiken wie ein durchschn. Spielerniveau ermittelt. Wenn ein Benutzer ein Turnier anlegen will, spezifiziert er den Turniertyp, die Spielerzahl und den Sichtbarkeitsmodifikator , das Turnier wird dann mit leeren Matches (ohne Teilnehmer) angelegt.
 
 **Ressource Lokalität**:
@@ -180,6 +180,9 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 Ein im REST-Architekturstil entworfener Webservice bietet einen wohldefinierten Einstiegspunkt von dem aus alle nach der jeweiligen Business-Logik sinnvollen Interaktionen durchführbar sind. 
 Das Atom-Pub definiert mit dem Service Dokument eine Möglichkeit dem Client diese Interaktionswege aufzuzeigen.
 
+**Dienstnutzer**
+Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
+
  
 
 
@@ -196,8 +199,6 @@ E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifi
 **Quellenverweise** : 
 Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
 Atom Syndicate Format : https://ietf.org/rfc/rfc4287
-
-
 
 
 
