@@ -176,6 +176,17 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 * Lokalität **->** [1..n] Kickertische
 * Turnier **->** n - Matches
 
+**Service Einstiegspunkt**
+Ein im REST-Architekturstil entworfener Webservice bietet einen wohldefinierten Einstiegspunkt von dem aus alle nach der jeweiligen Business-Logik sinnvollen Interaktionen durchführbar sind. 
+Das Atom-Pub definiert mit dem Service Dokument eine Möglichkeit dem Client diese Interaktionswege aufzuzeigen.
+
+ 
+
+
+
+
+
+
 **Aus Zeitgründen zunächst ausgespart**
 
 **Ressource Account**
