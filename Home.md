@@ -168,17 +168,31 @@ Ein Kickertisch ist eine Subressource einer Lokalität, seine Attribute sind sei
 |         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/xml+atom | application/xml+atom |
 |         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | application/xml+atom | application/xml+atom |
 |         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | application/xml+atom | 
+
+**Service Einstiegspunkt**
+Ein im REST-Architekturstil entworfener Webservice bietet einen wohldefinierten Einstiegspunkt von dem aus alle nach der jeweiligen Business-Logik sinnvollen Interaktionen durchführbar sind.
+Das Atom-Pub definiert mit dem Service Dokument eine Möglichkeit dem Client diese Interaktionswege aufzuzeigen.
+Die URI für den Einstiegspunkt des Kickercheck-Webservice wurde als http://www.kickercheck.de definiert, mit einem GET auf diese URI erhaelt ein Client das Service Dokument , der Content-Type der Response ist application/atomsvc+xml. 
  
 **Link Relations**
 
+Wie bereits in der Zielsetzung erwähnt soll im Kickercheck Webservie Hypermedia zum vorantreiben des Application State genutzt werden. Die Repräsentationen der meisten Ressourcen enthalten deshalb Elemente vom Typ Link aus dem Atom-Syndication Format XML-Namespace. 
+
+Die verwendeten Linkbeziehungen zwischen einzelnen Ressourcen sollen zur besseren Übersicht noch einmal aufgelistet werden:
 * Benutzer **->**
 * Match **->** [2 | 4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
 * Lokalität **->** [1..n] Kickertische
 * Turnier **->** n - Matches
 
-**Service Einstiegspunkt**
-Ein im REST-Architekturstil entworfener Webservice bietet einen wohldefinierten Einstiegspunkt von dem aus alle nach der jeweiligen Business-Logik sinnvollen Interaktionen durchführbar sind. 
-Das Atom-Pub definiert mit dem Service Dokument eine Möglichkeit dem Client diese Interaktionswege aufzuzeigen.
+Das Atom:Link Element verfügt über ein "rel" Attribut, welches Links zu Dokumentationen der hinter dem Link (Atom:Link href-Attribut) verborgenen Ressourcen enthält. In Verbindung mit dem "title" Attribut soll einem Client so zu jedem Link semantische Zusatzinformation über Form der Ressourcen , erlaubte Verben sowie in dem jeweiligen Kontext sinnvolle Anfragen geboten werden.
+Kickercheck soll über folgende Rel-URIs verfügen:
+http://kickercheck.de/rels/{Ressourcenname} 
+
+**Abwägungen zu Atom**: 
+Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom-Pub als Mittel zur Service Discovery stand auch die Verwendung von Atom:Feed und Atom:Entry Elementen zur vollständigen Repräsentation der  Ressourcen im Raum. Von einer Verwendung dieser Formate wurde aus folgenden Gründen abgesehen : 
+* Atom bietet Elemente mit starken Semantiken zur Auszeichnung von Text, HTML und XHTML content , die hier definierten Ressourcen sind jedoch in XML repräsentiert. 
+* Da Atom:Feed und Atom:Entry primär zur Auszeichnung von Content von Webblogs entwickelt wurde sind gerade für diese Anwendungsdomäne bedeutungsvolle Elemente entstanden , viele dieser Elemente wie "summary" "title" oder "author" ergeben in unserer Anwendungsdomäne jedoch nur wenig semantische Bedeutung. 
+* Das "content" Element eines Atom:Entry verfügt nur über schwache semantische Aussagekraft, das Einbetten von selbstdefinierten XML-Darstellungen in dieses Content-Feld wurde nicht als angebracht erachtet
 
 **Dienstnutzer**
 Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
