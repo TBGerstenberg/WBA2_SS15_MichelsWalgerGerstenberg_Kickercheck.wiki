@@ -93,7 +93,12 @@ Da plain-XML kein hypermediafreundliches Format ist wurde es außerdem mit dem A
 Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
 
 **Ressource Match** 
-Jedes Match kennt seine Teilnehmer, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen (`<atom:link title="Teilnehmer" rel="http://www.kickercheck.de/rels/Benutzer"`) identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource(`<atom:link title="Austragungsort" rel="http://www.kickercheck.de/rels/Lokalitaet" href=kickercheck.de/Lokalitaet/{LokalitaetId}/>`). Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert `<atom:link title="Spielstand" rel="http://www.kickercheck.de/rels/Spielstand" href=kickercheck.de/Match/{MatchId}/Spielstand >`.So können Änderungen mittels PUT ohne Übertragung der gesamten Datenstruktur einer Matchressource stattfinden.
+Jedes Match kennt seine Teilnehmer, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen (`<atom:link title="Teilnehmer" rel="http://www.kickercheck.de/rels/Benutzer"`) identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource(
+`<atom:link title="Austragungsort" rel="http://www.kickercheck.de/rels/Lokalitaet" href=kickercheck.de/Lokalitaet/{LokalitaetId}/>`). 
+Der Spielstand eines Matches hat zwar wenig eigene Attribute , soll aber bei jedem Tor aktualisiert werden , daher wird die Spielstand Information als Subressource des Matches (mit eigenem URI Template) modelliert
+
+`<atom:link title="Spielstand"  rel="http://www.kickercheck.de/rels/Spielstand" href=kickercheck.de/Match/{MatchId}/Spielstand >`.
+So können Änderungen mittels PUT ohne Übertragung der gesamten Datenstruktur einer Matchressource stattfinden.
 
 Die Ressource Match soll primär eine Verabredung zum spielen darstellen. 
 Es gibt unterschiedliche Ausprägungen einer solchen Verabredung, es muss immer mindestens ein Spieler, ein Austragungsort sowie eine Uhrzeit und ein Datum angegeben werden. 
@@ -124,8 +129,10 @@ Für jedes Turnier werden über die teilnehmenden Benutzer Statistiken wie ein d
 
 **Ressource Lokalität**:
  
-Eine Lokalität ist ein Ort, der mind. Einen Kickertisch im System zur Verfügung stellen will. Sie ist identifiziert durch ihre Adresse,  einen Namen und evtl. eine Beschreibung der Lokalität. Jede Lokalität hat mindestens einen Kickertisch als Subressource.  Jeder registrierte Nutzer hat die Möglichkeit eine Lokalität im System anzulegen. 
-Die Ressource Lokalität wurde nicht als einfache Adresse eines Kickertischs modelliert, da der Charakter des Tischkickersports auf Geselligkeit unter den Spielern beruht und daher zusätzliche Information über das Umfeld des Kickertischs, beispielsweise in einer Kneipe, interessant ist.Diese Zusatzinformation wurde semantisch nicht zu der Ressource Kickertisch gezählt, was die Einführung einer Zusatzressource notwendig machte. 
+Eine Lokalität ist ein Ort, der mind. Einen Kickertisch im System zur Verfügung stellen will. Sie ist identifiziert durch ihre Adresse,  einen Namen und evtl. eine Beschreibung der Lokalität. Jede Lokalität hat mindestens einen Kickertisch als Subressource 
+(atom:link rel="Kickercheck.de/rels/Kickertisch" href="http://kickercheck.de/Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId}").  
+Jeder registrierte Nutzer hat die Möglichkeit eine Lokalität im System anzulegen. 
+Die Ressource Lokalität wurde nicht als einfache Adresse eines Kickertischs modelliert, da der Charakter des Tischkickersports auf Geselligkeit unter den Spielern beruht und daher zusätzliche Information über das Umfeld des Kickertischs, beispielsweise in einer Kneipe, interessant ist.Diese Zusatzinformation wurde semantisch nicht zu der Ressource Kickertisch gezählt, was die Einführung einer zusätzlichen Ressource notwendig machte. 
 
 **Ressource Kickertisch**: 
 
@@ -191,8 +198,11 @@ Die verwendeten Linkbeziehungen zwischen einzelnen Ressourcen sollen zur bessere
 Das Atom:Link Element verfügt über ein "rel" Attribut, welches Links zu Dokumentationen der hinter dem Link (Atom:Link href-Attribut) verborgenen Ressourcen enthält. In Verbindung mit dem "title" Attribut soll einem Client so zu jedem Link semantische Zusatzinformation über Form der Ressourcen , erlaubte Verben sowie in dem jeweiligen Kontext sinnvolle Anfragen geboten werden.
 Kickercheck soll über folgende Rel-URIs verfügen:
 http://kickercheck.de/rels/{Ressourcenname} 
+Die Implementierung einzelner Dokumente die unter diesen URIs abrufbar sein sollten wird aus Zeitgründen zunächst 
+nicht priorisiert.
 
-**Abwägungen zu Atom**: 
+**Abwägungen zu Atom**
+
 Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom-Pub als Mittel zur Service Discovery stand auch die Verwendung von Atom:Feed und Atom:Entry Elementen zur vollständigen Repräsentation der  Ressourcen im Raum. Von einer Verwendung dieser Formate wurde aus folgenden Gründen abgesehen : 
 * Atom bietet Elemente mit starken Semantiken zur Auszeichnung von Text, HTML und XHTML content , die hier definierten Ressourcen sind jedoch in XML repräsentiert. 
 * Da Atom:Feed und Atom:Entry primär zur Auszeichnung von Content von Webblogs entwickelt wurde sind gerade für diese Anwendungsdomäne bedeutungsvolle Elemente entstanden , viele dieser Elemente wie "summary" "title" oder "author" ergeben in unserer Anwendungsdomäne jedoch nur wenig semantische Bedeutung. 
