@@ -219,39 +219,52 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 
 **Use Case 1: Spielerprofil anlegen**
 
-| Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
-| ---------------------------------------- | ------------------------------                       |
-|                                          | präsentiere verfügbare Interaktionspfade             | 
-| wähle Interaktionspfad Profil anlegen    | präsentiere Anmeldedialog                            |
-| spezifiziere eigene Profilinformation    | erhalte und prüfe Profildaten , präsentiere Ergebnis |
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                            |
+| ---------------------------------------- | --------------------------------------------------------- |
+|                                          | präsentiere verfügbare Interaktionspfade                  | 
+| wähle Interaktionspfad Profil anlegen    | präsentiere Anmeldedialog                                 |
+| spezifiziere eigene Profilinformation    | erhalte und prüfe Profildaten , präsentiere Ergebnis      |
 
 **Use Case 2: Match mit Freunden verabreden**
+
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                            |
+| ---------------------------------------- | --------------------------------------------------------- |
+|                                          | präsentiere verfügbare Interaktionspfade                  | 
+| wähle Interaktionspfad Match erstellen   | präsentiere Matchdialog                                   |
+| spezifiziere Datum,Zeitpunkt und Ort der Austragung ,sowie Mitspieler | prüfe Matchdaten, präsentiere Matchrepräsentation |
+
+**Use Case 3: Turnier anlegen**
+
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                           |
+| ---------------------------------------- | -------------------------------------------------------- |
+|                                          | präsentiere verfügbare Interaktionspfade                 | 
+| wähle Interaktionspfad Turnier anlegen   | präsentiere Turnier                                      |
+| spezifiziere Teilnehmerzahl,Typ ,Austragungszeitraum sowie Sichtbarkeit des Turniers | prüfe Turnierdaten , präsentiere Turnierrepräsentation                                                                     |
+
+**Use Case 4: Ein offenes Match verabreden**
 
 | Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
 | ---------------------------------------- | ------------------------------                       |
 |                                          | präsentiere verfügbare Interaktionspfade             | 
 | wähle Interaktionspfad Match erstellen   | präsentiere Matchdialog                              |
-| spezifiziere Datum,Zeitpunkt und Ort der Austragung ,sowie Mitspieler | prüfe Matchdaten, präsentiere Matchrepräsentation |
+| spezifiziere Datum,Zeitpunkt und Ort der Austragung | prüfe Matchdaten, präsentiere Matchrepräsentation |
 
-**Use Case 3: Turnier anlegen**
+**Use Case 5: Einem Match beitreten **
 
-| Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
-| ---------------------------------------- | ------------------------------                       |
-|                                          | präsentiere verfügbare Interaktionspfade             | 
-| wähle Interaktionspfad Turnier anlegen   | präsentiere Turnier                                  |
-| spezifiziere Teilnehmerzahl,Typ ,Austragungszeitraum sowie Sichtbarkeit des Turniers | prüfe Turnierdaten , präsentiere Turnierrepräsentation |
+| Absicht des Benutzers                       | Verantwortlichkeit des Systems                         |
+| ------------------------------------------- | ----------------------------------------------------   |
+| Suche verfügbare Matches                    | präsentiere Suchdialog                                 |
+| Spezifiziere gewünschte Matcheigenschaften  | Finde und präsentiere passende Matches                 |
+| Spezifiziere gewünschtes Match              | Trage Benutzer als Teilnehmer des spez. Matches ein    |
 
- 
+**Use Case 6: Einem Turnier beitreten **
 
-                                           
- 
-Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
-
- 
-
-
-
-
+| Absicht des Benutzers                        | Verantwortlichkeit des Systems                        |
+| -------------------------------------------  | ----------------------------------------------------  |
+| Suche verfügbare Turniere                    | präsentiere Suchdialog                                |
+| Spezifiziere gewünschte Turniereigenschaften | Finde und präsentiere passende Turniere               |
+| Spezifiziere gewünschtes Turnier             | präsentiere Turnierrepräsentation                     |
+| Bestätige Anmeldewunsch                      | Trage Benutzer als Teilnehmer des spez. Turnieres ein | 
 
 
 **Aus Zeitgründen zunächst ausgespart**
@@ -259,6 +272,8 @@ Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{Benu
 **Ressource Account**
 Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource. 
 E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden. Welches Authentifizierungsverfahren am günstigsten für diese Anwendungsdomäne ist wird zunächst nicht näher beleuchtet.
+
+Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt.
 
 **Quellenverweise** : 
 Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
