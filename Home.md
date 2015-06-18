@@ -249,7 +249,7 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 | wähle Interaktionspfad Match erstellen   | präsentiere Matchdialog                              |
 | spezifiziere Datum,Zeitpunkt und Ort der Austragung | prüfe Matchdaten, präsentiere Matchrepräsentation |
 
-**Use Case 5: Einem Match beitreten **
+**Use Case 5: Einem Match beitreten**
 
 | Absicht des Benutzers                       | Verantwortlichkeit des Systems                         |
 | ------------------------------------------- | ----------------------------------------------------   |
@@ -257,7 +257,7 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 | Spezifiziere gewünschte Matcheigenschaften  | Finde und präsentiere passende Matches                 |
 | Spezifiziere gewünschtes Match              | Trage Benutzer als Teilnehmer des spez. Matches ein    |
 
-**Use Case 6: Einem Turnier beitreten **
+**Use Case 6: Einem Turnier beitreten**
 
 | Absicht des Benutzers                        | Verantwortlichkeit des Systems                        |
 | -------------------------------------------  | ----------------------------------------------------  |
@@ -265,6 +265,8 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 | Spezifiziere gewünschte Turniereigenschaften | Finde und präsentiere passende Turniere               |
 | Spezifiziere gewünschtes Turnier             | präsentiere Turnierrepräsentation                     |
 | Bestätige Anmeldewunsch                      | Trage Benutzer als Teilnehmer des spez. Turnieres ein | 
+
+
 
 
 **Aus Zeitgründen zunächst ausgespart**
