@@ -266,6 +266,12 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 | Spezifiziere gewünschtes Turnier             | präsentiere Turnierrepräsentation                     |
 | Bestätige Anmeldewunsch                      | Trage Benutzer als Teilnehmer des spez. Turnieres ein | 
 
+Offene Fragen :
+* Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
+* Darf eine Ressource intern erzeugt werden ohne das von außen ein Post getätigt wird?
+
+
+
 
 
 
