@@ -127,6 +127,11 @@ Ein Turnier verweist auf mehrere Match-Ressourcen
 `<atom:link title="Match" rel="http://www.kickercheck.de/rels/match" href="http://www.kickercheck.de/Turnier/{TurnierId}"/>`
 Für jedes Turnier werden über die teilnehmenden Benutzer Statistiken wie ein durchschn. Spielerniveau ermittelt. Wenn ein Benutzer ein Turnier anlegen will, spezifiziert er den Turniertyp, die Spielerzahl und den Sichtbarkeitsmodifikator , das Turnier wird dann mit leeren Matches (ohne Teilnehmer) angelegt.
 
+Ausprägungen  
+Privates Turnier anlegen - Die Teilnehmer eines privaten Turniers sollen vom Turnierersteller spezifiziert werden. Die Semantik der Kombination einer TurnierUri mit den HTTP Verben muss aber bei jeder Ausprägung des Turniers erhalten bleiben , vor diesem Hintergrund muss die URI eines privaten Turniers gewünschten Teilnehmern mitgeteilt werden. So ist sichergestellt, dass (wie bei öffentlichen Turnieren auch) nur jene Benutzer Operationen auf einer Turnierinstanz ausführen können, die dessen URI kennen. 
+
+Öffentliches Turnier - Wird ein Turnier beim erstellen als öffentlich gekennzeichnet, so ist es allen Dienstnutzern zugänglich. Der Service wird Möglichkeiten zum Abruf aller verfügbaren Turniere anbieten. 
+
 **Ressource Lokalität**:
  
 Eine Lokalität ist ein Ort, der mind. Einen Kickertisch im System zur Verfügung stellen will. Sie ist identifiziert durch ihre Adresse,  einen Namen und evtl. eine Beschreibung der Lokalität. Jede Lokalität hat mindestens einen Kickertisch als Subressource 
@@ -209,6 +214,37 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 * Das "content" Element eines Atom:Entry verfügt nur über schwache semantische Aussagekraft, das Einbetten von selbstdefinierten XML-Darstellungen in dieses Content-Feld wurde nicht als angebracht erachtet
 
 **Dienstnutzer**
+
+**Precondition** : Benutzer ist im System identifiziert 
+
+**Use Case 1: Spielerprofil anlegen**
+
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
+| ---------------------------------------- | ------------------------------                       |
+|                                          | präsentiere verfügbare Interaktionspfade             | 
+| wähle Interaktionspfad Profil anlegen    | präsentiere Anmeldedialog                            |
+| spezifiziere eigene Profilinformation    | erhalte und prüfe Profildaten , präsentiere Ergebnis |
+
+**Use Case 2: Match mit Freunden verabreden**
+
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
+| ---------------------------------------- | ------------------------------                       |
+|                                          | präsentiere verfügbare Interaktionspfade             | 
+| wähle Interaktionspfad Match erstellen   | präsentiere Matchdialog                              |
+| spezifiziere Datum,Zeitpunkt und Ort der Austragung ,sowie Mitspieler | prüfe Matchdaten, präsentiere Matchrepräsentation |
+
+**Use Case 3: Turnier anlegen**
+
+| Absicht des Benutzers                    | Verantwortlichkeit des Systems                       |
+| ---------------------------------------- | ------------------------------                       |
+|                                          | präsentiere verfügbare Interaktionspfade             | 
+| wähle Interaktionspfad Turnier anlegen   | präsentiere Turnier                                  |
+| spezifiziere Teilnehmerzahl,Typ ,Austragungszeitraum sowie Sichtbarkeit des Turniers | prüfe Turnierdaten , präsentiere Turnierrepräsentation |
+
+ 
+
+                                           
+ 
 Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt. 
 
  
