@@ -271,9 +271,10 @@ Offene Fragen :
 * Darf eine Ressource intern erzeugt werden ohne das von außen ein Post getätigt wird?
 * Die Subressource Spielstand hat kein eigenes POST, muss also über ein POST von Match ein Spielstand erzeugt werden?
 
+ToDo: 
 
-
-
+* Subressourcen modellieren (Spielstand, Tisch)
+* Turnier modellieren
 
 
 **Aus Zeitgründen zunächst ausgespart**
