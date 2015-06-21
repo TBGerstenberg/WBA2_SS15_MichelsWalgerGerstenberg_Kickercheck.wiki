@@ -269,6 +269,7 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 Offene Fragen :
 * Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
 * Darf eine Ressource intern erzeugt werden ohne das von außen ein Post getätigt wird?
+* Die Subressource Spielstand hat kein eigenes POST, muss also über ein POST von Match ein Spielstand erzeugt werden?
 
 
 
