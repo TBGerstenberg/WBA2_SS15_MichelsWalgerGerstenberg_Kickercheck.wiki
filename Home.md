@@ -277,8 +277,10 @@ eine URI einbauen ,über den der Spielstand gepostet werden kann.
 
 ToDo: 
 
+* Fertige Implementierung mit Spezifikation vergleichen
 * Subressourcen modellieren (Spielstand, Tisch)
 * Turnier modellieren
+* Use Cases überarbeiten (Szenarien, Umfangreicher)
 
 
 **Aus Zeitgründen zunächst ausgespart**
