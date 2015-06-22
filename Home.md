@@ -215,6 +215,8 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 
 **Dienstnutzer**
 
+Als Referenz 
+
 **Precondition** : Benutzer ist im System identifiziert 
 
 **Use Case 1: Spielerprofil anlegen**
@@ -268,7 +270,9 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 
 Offene Fragen :
 * Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
-* Darf eine Ressource intern erzeugt werden ohne das von außen ein Post getätigt wird?
+Nein , das Post auf die Ressource Match erzeugt nur das Match , der Dienstgeber ist dann dafür verantwortlich durch weitere Posts Dinge wie Matches zu posten. Man würde in die Repräsentation der hierarchisch Übergeordneten Ressource 
+eine URI einbauen ,über den der Spielstand gepostet werden kann. 
+
 * Die Subressource Spielstand hat kein eigenes POST, muss also über ein POST von Match ein Spielstand erzeugt werden?
 
 ToDo: 
