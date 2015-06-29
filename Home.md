@@ -269,7 +269,26 @@ Als Referenz
 | Spezifiziere gewünschtes Turnier             | präsentiere Turnierrepräsentation                     |
 | Bestätige Anmeldewunsch                      | Trage Benutzer als Teilnehmer des spez. Turnieres ein | 
 
-Offene Fragen :
+
+Ausformulierte Use Cases:
+
+Use Case 1:
+Ein Match anlegen, zudem ein Freund sich anmelden soll der noch Sickercheck Profil hat.
+
+Der kleine Tobi studiert an der FH Köln am Campus Gummersbach. In seinen pausen ist er immer am Kicker und hofft dort einem Spiel beitreten zu können. 
+In einer Vorlesung überredet er seinen Freund Klaus dazu mit ihm nach ende der Veranstaltung eine runde am Kicker zu spielen.  Tobi zeigt Klaus eine App die zur Organisation des Kickers verwendet wird und er erklärt Klaus wie er sich ein Profil dort anlegt. Nachdem Klaus seine Profildaten spezifiziert hat wurde sein Profil von der App erzeugt. 
+Tobi erstellt nun ein privates Match und er verschickt eine Einladung an das von Klaus erstellte Profil.
+
+Use Case 2:
+Ein Turnier erstellen und austragen. 
+
+Der kleine Tobi muss für sein Studium noch das Fach QQ2 abschließen. Dazu hat er sich überlegt an der FH Köln ein großes Kickertunier zu veranstalten. Zur Organisation des Turnier benutzt er die Kickercheck App.
+Er erstellt in der App ein Turnier, spezifiziert dafür das Datum des Turniers und legt außerdem noch die 		Teilnehmerzahl und den Turniertyp fest. Alle Teilnehmer müssen sich nun über die App an diesem Turnier anmelden. Die App erstellt nun automatisch einen Turnierplan und ordnet die Teilnehmer den einzelnen Matches zu. 
+
+
+
+
+Offene Fragen :8ball: 
 * Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
 Nein , das Post auf die Ressource Match erzeugt nur das Match , der Dienstgeber ist dann dafür verantwortlich durch weitere Posts Dinge wie Matches zu posten. Man würde in die Repräsentation der hierarchisch Übergeordneten Ressource 
 eine URI einbauen ,über den der Spielstand gepostet werden kann. 
@@ -295,7 +314,6 @@ Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{Benu
 **Quellenverweise** : 
 Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
 Atom Syndicate Format : https://ietf.org/rfc/rfc4287
-
 
 
 
