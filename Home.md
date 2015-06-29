@@ -48,9 +48,6 @@ eine URI einbauen ,über den der Spielstand gepostet werden kann.
 * Die Subressource Spielstand hat kein eigenes POST, muss also über ein POST von Match ein Spielstand erzeugt werden?
 
 
-**Quellenverweise** : 
-Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
-Atom Syndicate Format : https://ietf.org/rfc/rfc4287
 
 
 
