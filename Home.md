@@ -64,6 +64,13 @@ Der Kickercheck Webservice soll so web-friendly wie möglich gestaltet werden. B
 * Nutze HTTP Statuscodes als Mittel zur Statuskommunikation mit dem Client ,weise bei Fehlerzuständen auf mögliche nächste Schritte zur Behebung des Fehlerzustands hin 
 * Verwende so oft wie möglich ETags , so können race conditions vermieden und caching unterstützt werden
 
+
+**JSON anstatt XML (29.6.15)**
+
+Obwohl die XML-Validierung mittlerweile funktioniert und es so möglich ist, die übertragenen Daten an den Server zu validieren und dem Nutzer so möglichst genaue Fehlermeldungen anzuzeigen, hat die Gruppe sich entschieden, JSON für die Datenhaltung zu benutzen. 
+Die verwendete Datenbank Redis speichert Key-Value Paare und ist somit für Javascript Objekte gedacht. Außerdem können viele verwendete Module nur mit JSON und nicht mit XML arbeiten. Dadurch waren mit XML Datenhaltung sehr viele Umwandlungen und Parser-Vorgänge notwendig. Durch Datenhaltung in JSON entfallen diese Umwandlungen. 
+
+
 **Disclaimer**
 
 Es wird die Annahme getroffen, dass alle Spieler die App benutzen und das System nicht missbrauchen. Es wird grundsätzlich von seinem fairen Sportsgeist bei der Austragung der Matches ausgegangen, angemeldete Matches werden in der Regel auch gespielt und alle Spieler haben ein Interesse an erfolgreicher Organisation von Matches und Turnieren. Maßnahmen zum Schutz gegen Missbrauch oder Angriffen übersteigen den Rahmen der diesem Projekt zugrundeliegenden Veranstaltung. 
