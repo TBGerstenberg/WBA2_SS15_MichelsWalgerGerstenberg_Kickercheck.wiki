@@ -10,20 +10,6 @@ Welcome to the WBA2SS15MichelsWalgerGerstenberg wiki!
 
 Wie bereits erwähnt wird bei der Implementierung ein System zur Authentifizierung vorausgesetzt.  Die Authentifizierung wird bei allen PUT, POST und DELETE Operationen vorausgesetzt, lediglich ein GET auf alle Ressourcen ist im unauthentifizierten Zustand möglich. 
 
-**Ressourcen**
-     
-
-
-
-
-
-
-
-
-
-
-
-
 **Service Einstiegspunkt**
 
 Ein im REST-Architekturstil entworfener Webservice bietet einen wohldefinierten Einstiegspunkt von dem aus alle nach der jeweiligen Business-Logik sinnvollen Interaktionen durchführbar sind.
@@ -32,7 +18,7 @@ Die URI für den Einstiegspunkt des Kickercheck-Webservice wurde als http://www.
  
 **Link Relations**
 
-Wie bereits in der Zielsetzung erwähnt soll im Kickercheck Webservie Hypermedia zum vorantreiben des Application State genutzt werden. Die Repräsentationen der meisten Ressourcen enthalten deshalb Elemente vom Typ Link aus dem Atom-Syndication Format XML-Namespace. 
+Wie bereits in der Zielsetzung erwähnt soll im Kickercheck Webservice Hypermedia zum vorantreiben des Application State genutzt werden. Die Repräsentationen der meisten Ressourcen enthalten deshalb Links auf Ressourcen mit denen eine Folgeinteraktion im jeweiligen Kontext sinnvoll wäre. 
 
 Die verwendeten Linkbeziehungen zwischen einzelnen Ressourcen sollen zur besseren Übersicht noch einmal aufgelistet werden:
 * Benutzer **->**
@@ -53,11 +39,6 @@ Mit der Verwendung eines Standardisierten Linkformats (atom:link) sowie dem Atom
 * Da Atom:Feed und Atom:Entry primär zur Auszeichnung von Content von Webblogs entwickelt wurde sind gerade für diese Anwendungsdomäne bedeutungsvolle Elemente entstanden , viele dieser Elemente wie "summary" "title" oder "author" ergeben in unserer Anwendungsdomäne jedoch nur wenig semantische Bedeutung. 
 * Das "content" Element eines Atom:Entry verfügt nur über schwache semantische Aussagekraft, das Einbetten von selbstdefinierten XML-Darstellungen in dieses Content-Feld wurde nicht als angebracht erachtet
 
-**Dienstnutzer**
-
-Als Referenz 
-
-
 
 Offene Fragen: 
 * Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
@@ -66,21 +47,6 @@ eine URI einbauen ,über den der Spielstand gepostet werden kann.
 
 * Die Subressource Spielstand hat kein eigenes POST, muss also über ein POST von Match ein Spielstand erzeugt werden?
 
-ToDo: 
-
-* Fertige Implementierung mit Spezifikation vergleichen
-* Subressourcen modellieren (Spielstand, Tisch)
-* Turnier modellieren
-* Use Cases überarbeiten (Szenarien, Umfangreicher)
-
-
-**Aus Zeitgründen zunächst ausgespart**
-
-**Ressource Account**
-Die Ressource Account realisiert das Rechtesystem und beinhaltet lediglich eine eindeutige Email-Adresse sowie ein dazugehöriges Passwort. Ein Account verweist auf eine Benutzerressource. 
-E-Mail und Passwort sind keine Sub-Ressourcen, die getrennt voneinander identifiziert werden. Welches Authentifizierungsverfahren am günstigsten für diese Anwendungsdomäne ist wird zunächst nicht näher beleuchtet.
-
-Mittels Querystrings der Form Turnier/{TurnierId}/Match/{MatchId}/Benutzer/{BenutzerId}?select=Name,Profilbild werden Teilinformationen über einen Benutzer in die Repräsentation eines Turniers eingefügt.
 
 **Quellenverweise** : 
 Atom Publishing Protocol : https://www.ietf.org/rfc/rfc5023
