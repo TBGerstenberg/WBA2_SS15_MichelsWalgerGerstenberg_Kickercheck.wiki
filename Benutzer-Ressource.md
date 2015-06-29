@@ -1,0 +1,2 @@
+**Ressource Benutzer**
+Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
