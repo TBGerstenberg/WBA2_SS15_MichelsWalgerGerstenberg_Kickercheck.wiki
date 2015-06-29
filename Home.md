@@ -12,8 +12,7 @@ Wie bereits erwähnt wird bei der Implementierung ein System zur Authentifizieru
 
 **Ressourcen**
      
-**Ressource Benutzer**
-Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
+
 
 **Ressource Match** 
 Jedes Match kennt seine Teilnehmer, seinen Austragungsort, Datum und Uhrzeit der Austragung und seinen aktuellen Spielstand. Die Spieler eines Matches werden über Hypermedia Links auf ihre Benutzerressourcen (`<atom:link title="Teilnehmer" rel="http://www.kickercheck.de/rels/Benutzer"`) identifiziert , der Austragungsort ebenfalls als Link auf eine Lokalität-Ressource(
