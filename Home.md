@@ -273,7 +273,7 @@ Als Referenz
 Ausformulierte Use Cases:
 
 Use Case 1:
-Ein Match anlegen, zudem ein Freund sich anmelden soll der noch Sickercheck Profil hat.
+Ein Match anlegen, zudem ein Freund sich anmelden soll der noch Kickercheck Profil hat.
 
 Der kleine Tobi studiert an der FH Köln am Campus Gummersbach. In seinen pausen ist er immer am Kicker und hofft dort einem Spiel beitreten zu können. 
 In einer Vorlesung überredet er seinen Freund Klaus dazu mit ihm nach ende der Veranstaltung eine runde am Kicker zu spielen.  Tobi zeigt Klaus eine App die zur Organisation des Kickers verwendet wird und er erklärt Klaus wie er sich ein Profil dort anlegt. Nachdem Klaus seine Profildaten spezifiziert hat wurde sein Profil von der App erzeugt. 
@@ -288,7 +288,7 @@ Er erstellt in der App ein Turnier, spezifiziert dafür das Datum des Turniers u
 
 
 
-Offene Fragen :8ball: 
+Offene Fragen: 
 * Kann ein Post auf eine Ressource (z.B Turnier) automatisch mehrere Posts auf Matches auslösen? 
 Nein , das Post auf die Ressource Match erzeugt nur das Match , der Dienstgeber ist dann dafür verantwortlich durch weitere Posts Dinge wie Matches zu posten. Man würde in die Repräsentation der hierarchisch Übergeordneten Ressource 
 eine URI einbauen ,über den der Spielstand gepostet werden kann. 
