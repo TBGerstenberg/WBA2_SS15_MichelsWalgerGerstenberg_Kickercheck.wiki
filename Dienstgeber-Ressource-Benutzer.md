@@ -1,5 +1,3 @@
-###**Dienstgeber Ressource Benutzer**
-
 **Attribute:**
 
 * Name
