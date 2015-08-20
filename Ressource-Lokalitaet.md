@@ -1,6 +1,6 @@
 ### **Ressource Austragungsort:**
 
-**Attribute
+**Attribute**
 * Name
 * Adresse
 * Beschreibung
