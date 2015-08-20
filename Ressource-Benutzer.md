@@ -1,2 +1,11 @@
-**Ressource Benutzer**
-Die Ressource Benutzer beinhaltet seinen Name, Alter, bevorzugte Position , ein Profilbild und seine Spielstatistik.  Diese Entitäten werden nicht als Subressourcen modelliert, weil dies als zu feingranular empfunden wurde. Daraus folgt zwangsläufig, dass bei einer Änderung einer dieser Information mittels PUT stets auch die nichtgeänderten Positionen übermittelt werden müssen.  
+**Dienstgeber Ressource Benutzer**
+
+**Attribute:**
+* Name
+* Alter
+* Profilbild
+
+**Subressourcen**
+*ggf. Benutzerstatistik 
+
+Ein Benutzer stellt eine Entität dar, die als Teilnehmer an Matches und Turnieren auftritt. Die Benutzerressource liegt auf dem Dienstgeber, da dieser befähigt sein soll Statistiken über Matches und Turniere einem Benutzer zuzuordnen und Rankings zu erstellen. Die Attribute des Benutzers beschränken sich auf ein Minimum , da es weiteren Dienstnutzern vorbehalten sein soll, Informationen die ihre spezifischen Benutzertypen charakterisieren darauf aufzubauen. Der Dienstgeber stellt hier nur den kleinstem gemeinsamen Nenner zur Verfügung. Die Bezeichnung "Benutzer" soll diesen generischen Grundgedanken ebenfalls bekräftigen.
