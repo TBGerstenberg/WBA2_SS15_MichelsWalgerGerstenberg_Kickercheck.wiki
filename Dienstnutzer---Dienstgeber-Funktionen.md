@@ -1,4 +1,4 @@
-**Dienstgeber**
+# **Dienstgeber**
 
 **Ressourcen:**
 
@@ -19,7 +19,7 @@
 * Turniereinladung versenden
 * Erstellen von Turnierstatistiken 
 
-**Dienstnutzer**
+# **Dienstnutzer**
 
 **Ressourcen:**
 * Liveticker
@@ -30,28 +30,40 @@
 * Regelwerk für Tischkicker
 
 **Funktionen:**
-Benutzer-Related
+
+*Benutzer-Related*
+
 * Spielerprofil anlegen
 * Spieler herausfordern
 * Spielerranking abrufen 
 * Saisoninformation abrufen 
 * Spielerprofil abrufen 
-Match-Related
+
+*Match-Related*
+
 * Ein Match  mit Kickerregeln anlegen 
 * Einem Match beitreten 
 * Ein Match absagen
 * Statistiken eines Matches generieren 
-Kickertisch-Related
+
+*Kickertisch-Related*
+
 * Check der Belegungssituation des Kickertischs
 * Belegungssituation ändern (Spielerzahl ändert sich, Jemand fordert den Tisch)
-Turnier-Related
+
+*Turnier-Related*
+
 * Ein Turnier (mit Kickerregeln) anlegen 
 * einem Turnier beitreten 
 * Turnierteilnahme widerrufen 
 * Turnierergebnisse abrufen
-Herausforderung-Related
+
+*Herausforderung-Related*
+
 * Verwaltung von Herausforderungen 
 * Bereitstellen der Belegungssituation des Kickertischs
-Zusätzliche Anwendungslogik
+
+*Zusätzliche Anwendungslogik*
+
 * Auffinden der nächstgelegenen Spielmöglichkeit 
 * Bereitstellen eines Livetickers 
