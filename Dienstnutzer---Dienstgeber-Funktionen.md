@@ -2,11 +2,11 @@
 
 **Ressourcen:**
 
-*Benutzer , Benutzerlistenressource
-*Austragungsort , Austragungsortlistenressource
-*Match , Matchlistenressource
-*Turnier , Turnierlistenressource
-*Servicedokument im Stile des Atom-Pub
+* Benutzer , Benutzerlistenressource
+* Austragungsort , Austragungsortlistenressource
+* Match , Matchlistenressource
+* Turnier , Turnierlistenressource
+* Servicedokument im Stile des Atom-Pub
  
 **Funktionen:**
 * Verwaltung von Benutzern
