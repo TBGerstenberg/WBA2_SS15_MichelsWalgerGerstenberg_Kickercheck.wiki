@@ -2,16 +2,15 @@
 
 | Ressource | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
 | -------- | ------ | ------------ | -------------------------------------------------------------------- | --- | --- |
-| Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | application/xml+atom |
-|          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | application/xml+atom | application/atom+xml |
-|          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | application/atom+xml | application/xml+atom |
+| Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | application/json |
+|          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | application/json | application/json |
+|          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | application/json | application/json |
 |          | DELETE | /Benutzer/{BenutzerId} | Löschen eines Benutzers aus dem System | - | - |
-| Benutzer(Listenressource) | GET | /Benutzer | Liefert eine Liste von Links auf alle im System registrierten und öffentlich zugänglichen Benutzer | - | - | 
-| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalität in der es stattfindet | - | application/atom+xml |
-|          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches , wenn es noch nicht begonnen hat. Es können Datum & Uhrzeit, Teilnehmer sowie Austragungsort ggf. Kickertisch verändert werden | application/atom+xml | application/xml+atom |
-|          | POST   | /Match           | Legt ein Match mit der Information Anstoßzeitpunkt und einem Link auf einer bestehenden Lokalitaet als Austragungsort an , Optional können seine Teilnehmer sowie der konkrete Kickertisch in der Lokalitaet angegeben werden. Die Repräsentation einer Matchressource enthält einen Link auf seine Subressource Spielstand , welche vor Beginn des Matches mit Platzhalterinformation wie Team 1 - - - Team 2 initialisiert wird | application/xml+atom | application/atom+xml |
-|          | DELETE | /Match/{MatchId} | Löscht ein Match , wenn es noch nicht begonnen hat | - | - |
-| Match Subressource Spielstand | GET | /Match/{MatchId}/Spielstand | Liefert eine Repräsentation eines Spielstands , zugehörig zum Match mit der im Template angegebenen MatchId , diese ist der gängigen Punktedarstellung im Fußball nachempfunden Beispiel: Heißt das Match Team1 vs Team2 bedeutet 4:2  , dass Team1 mit 2 Toren in Führung liegt. | - | application/atom+xml |
+| Benutzer(Listenressource) | GET | /Benutzer | Liefert eine Liste von Links auf alle im System registrierten und öffentlich zugänglichen Benutzer | - | application/json | 
+| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalität in der es stattfindet | - | application/json |
+|          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches | application/json | application/json |
+|          | POST   | /Match           | Legt ein Match mit der Information Startzeitpunkt und einem Link auf einen bestehenden Austragungsort an | application/json | application/json |
+|          | DELETE | /Match/{MatchId} | Löscht ein Match | - | - |
 |          | PUT | /Match/{MatchId}/Spielstand | Ändert den Spielstand | - | application/atom+xml |
 | Lokalität | GET | /Lokalitaet/{LokalitaetId} | Liefert eine Repräsentation einer Lokalität, diese enthält Hyperlinks auf alle von ihr gestellten Kickertischressourcen. | - | application/atom+xml |
 |           | PUT | /Lokalitaet/{LokalitaetId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | application/xml+atom | application/atom+xml |
