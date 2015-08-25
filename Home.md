@@ -8,7 +8,7 @@ Welcome to the WBA2SS15MichelsWalgerGerstenberg wiki!
 
 **Rechte**
 
-Wie bereits erwähnt wird bei der Implementierung ein System zur Authentifizierung vorausgesetzt.  Die Authentifizierung wird bei allen PUT, POST und DELETE Operationen vorausgesetzt, lediglich ein GET auf alle Ressourcen ist im unauthentifizierten Zustand möglich. 
+Bei der Implementierung wird ein System zur Authentifizierung vorausgesetzt.  Die Authentifizierung wird bei allen PUT, POST und DELETE Operationen vorausgesetzt, lediglich ein GET auf alle Ressourcen ist im unauthentifizierten Zustand möglich. 
 
 **Service Einstiegspunkt**
 
@@ -23,7 +23,7 @@ Wie bereits in der Zielsetzung erwähnt soll im Kickercheck Webservice Hypermedi
 Die verwendeten Linkbeziehungen zwischen einzelnen Ressourcen sollen zur besseren Übersicht noch einmal aufgelistet werden:
 * Benutzer **->**
 * Match **->** [2 | 4] Benutzer/Teilnehmer ,  Lokalität , Spielstand
-* Lokalität **->** [1..n] Kickertische
+* Austragungsort **->** [1..n] Kickertische
 * Turnier **->** n - Matches
 
 Das Atom:Link Element verfügt über ein "rel" Attribut, welches Links zu Dokumentationen der hinter dem Link (Atom:Link href-Attribut) verborgenen Ressourcen enthält. In Verbindung mit dem "title" Attribut soll einem Client so zu jedem Link semantische Zusatzinformation über Form der Ressourcen , erlaubte Verben sowie in dem jeweiligen Kontext sinnvolle Anfragen geboten werden.
