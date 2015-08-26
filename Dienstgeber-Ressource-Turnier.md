@@ -1,14 +1,25 @@
 **Attribute**
 * Teilnehmerzahl 
-* Typ (Gruppenphase , reine K.O Turniere ..)
-* Austragungszeitraum 
+* Teamgroesse 
+* Typ (Gruppenphase , reine K.O Turniere , Liga ..)
 * Sichtbarkeitsmodifikator (ermöglicht den Teilnehmerkreis einzuschränken)
+* Match hinzufügen (Link Element für eine sinnvolle Folgeaktion)
 * Matches (Links auf Matchressourcen)
+* Teilnehmer hinzufügen (Link Element für eine sinnvolle Folgeaktion)
+* Teilnehmer (Links auf Benutzerressourcen)
+* Spielplan 
+* Optional: Austragungsort 
+* Optional: Austragungszeitraum 
 
-Ein Turnier ist eine geregelte Abfolge von Matches. Nach Angabe der Rahmenbedingungen wird ein Turnierplan erstellt. Da die Funktionalität sich für ein Match einzutragen bereits in der Matchressource liegt , können Informationen wie die Teilnehmer eines Turnieres daraus berechnet werden. 
+Ein Turnier ist eine geregelte Abfolge von Matches. Nach Angabe der Rahmenbedingungen wird ein Turnierplan erstellt. 
+Das Turnier ist nach dem anlegen noch nicht mit konkreten Matches ausgestattet, da der Dienstgeber für viele Wettkampfarten verwendbar sein soll , das Posten der Matches (dem erstellten Turnierplan zufolge) wird in die Verantwortung des Dienstnutzers gelegt, der die spezifischen Regeln eines Wettkampfes implementiert. 
+In unserem Fall kennt der Dienstnutzer die Regeln eines Kickermatches (bezüglich Teilnehmeranzahl , Teamanzahl , max. Punktestand usw.. ) und postet die Matches eines Turniers mit dieser Konfiguration.
+Das Austragungsort Attribut ist optional gehalten , da in vielen Sportarten ggf. dezentral ausgetragene Turniere sinnvoll erscheinen. Gleiches gilt für den Austragungszeitraum ,der nicht zwingend eingeschränkt sein muss. 
 
 **Ausprägungen eines Turniers** 
 
-Privates Turnier anlegen - Die Teilnehmer eines privaten Turniers sollen vom Turnierersteller spezifiziert werden. Die Semantik der Kombination einer TurnierUri mit den HTTP Verben muss aber bei jeder Ausprägung des Turniers erhalten bleiben , vor diesem Hintergrund muss die URI eines privaten Turniers gewünschten Teilnehmern mitgeteilt werden. So ist sichergestellt, dass (wie bei öffentlichen Turnieren auch) nur jene Benutzer Operationen auf einer Turnierinstanz ausführen können, die dessen URI kennen. 
+Privates Turnier anlegen - Die Teilnehmer eines privaten Turniers sollen vom Turnierersteller spezifiziert werden.
+(Dies wird ohne Authentifizierungssystem zunächst nicht möglich sein ) 
+Die Semantik der Kombination einer TurnierUri mit den HTTP Verben muss aber bei jeder Ausprägung des Turniers erhalten bleiben , vor diesem Hintergrund muss die URI eines privaten Turniers gewünschten Teilnehmern mitgeteilt werden. So ist sichergestellt, dass (wie bei öffentlichen Turnieren auch) nur jene Benutzer Operationen auf einer Turnierinstanz ausführen können, die dessen URI kennen, die Semantik der Verben gegenüber einem öffentlichen Turnier ändert sich jedoch nicht. 
 
-Öffentliches Turnier - Wird ein Turnier beim erstellen als öffentlich gekennzeichnet, so ist es allen Dienstnutzern zugänglich. Der Service wird Möglichkeiten zum Abruf aller verfügbaren Turniere anbieten. 
+Öffentliches Turnier - Wird ein Turnier beim erstellen als öffentlich gekennzeichnet, so ist es allen Benutzern zugänglich. Der Service wird Möglichkeiten zum Abruf aller verfügbaren Turniere anbieten. 
