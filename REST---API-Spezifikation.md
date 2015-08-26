@@ -17,11 +17,7 @@
 |           | POST | /Austragungsort | Erzeugt einen neuen Austragugnsort unter Angabe von Name,Kurzbeschreibung und Adresse. | application/json | application/json |
 |           | DELETE | /Austragungsort/{AustragungsortId} | Entfernt einen Austragungsort aus dem System |  - | - |
 | Austragungsort (Listenressource) | GET | /Austragungsort | Liefert eine Liste aller im System verfügbaren Austragungsorte |  - | application/json |
-| Lokalität Subressource Kickertisch | GET | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Liefert eine Repräsentation eines von der Lokalität mit {LokalitaetId} bereitgestellten Kickertischs | - | application/xml+atom |
-|           | PUT | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Ändert die Information über den Zustand des Kickertischs , Attribute wie Hersteller und Typ können nach dem Anlegen nicht verändert werden | application/xml+atom | application/atom+xml |
-|           | POST | /Lokalitaet/{LokalitaetId}/Kickertisch | Legt einen Kickertisch an und fügt seinen Link in die Repräsentation der Lokalität zu dem er gehört | application/xml+atom | application/xml+atom |
-|           | DELETE | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Entfernt einen Kickertisch aus dem System und der Repräsentation der zugehörigen Lokalität | - | - |
-| Turnier | GET | /Turniere/Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen | - | application/json |
+| Turnier | GET | /Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen und Teilnehmer | - | application/json |
 |         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/json | application/json |
-|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Es werden abhängig vom angegebenen Typ unterschiedlich viele Links zu Matches erzeugt | application/json | application/json |
-|         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System , sofern es noch nicht begonnen hat | - | - | 
+|         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Beinhaltet Links unter denen dem Turnier Matches und Teilnehmer hinzugefügt werden können  | application/json | application/json |
+|         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
