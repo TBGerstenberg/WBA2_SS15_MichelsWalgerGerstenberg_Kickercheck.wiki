@@ -2,6 +2,7 @@
 
 | Ressource | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
 | -------- | ------ | ------------ | -------------------------------------------------------------------- | --- | --- |
+| Servicedokument | GET | / | Bereitstellung eines Servicedokuments, welches die Einstiegspunkte für Interaktionen mit dem Service bereitstellt | - | application/json |
 | Benutzer | GET    | /Benutzer/{BenutzerId} | Bereitstellung einer Repräsentation des Benutzers | - | application/json |
 |          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | application/json | application/json |
 |          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | application/json | application/json |
@@ -18,6 +19,7 @@
 |           | DELETE | /Austragungsort/{AustragungsortId} | Entfernt einen Austragungsort aus dem System |  - | - |
 | Austragungsort (Listenressource) | GET | /Austragungsort | Liefert eine Liste aller im System verfügbaren Austragungsorte |  - | application/json |
 | Turnier | GET | /Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen und Teilnehmer | - | application/json |
-|         | PUT | /Turniere/Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/json | application/json |
+|         | PUT | /Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/json | application/json |
 |         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Beinhaltet Links unter denen dem Turnier Matches und Teilnehmer hinzugefügt werden können  | application/json | application/json |
-|         | DELETE | /Turniere/Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
+|         | DELETE | /Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
+| Turnier(Listenressource) | GET | /Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
