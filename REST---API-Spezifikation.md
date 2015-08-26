@@ -11,6 +11,7 @@
 |          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches | application/json | application/json |
 |          | POST   | /Match           | Legt ein Match mit der Information Startzeitpunkt und einem Link auf einen bestehenden Austragungsort an | application/json | application/json |
 |          | DELETE | /Match/{MatchId} | Löscht ein Match | - | - |
+| Match(Listenressource) | GET | /Match | Liefert eine Liste aller im System angelegten Matches | - | - |
 | Austragungsort | GET | /Austragungsort | Liefert die Repräsentation eines Austragungsortes  | - | application/json |
 |           | PUT | /Austragungsort/{AustragugnsortId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | application/json | application/json |
 |           | POST | /Austragungsort | Erzeugt eine Lokalitaet unter Angabe von Name,Kurzbeschreibung und Adresse. Erzeugt außerdem einen Link auf die URI auf welcher dieser Lokalitaet Kickertische hinzugefügt werden können  | application/json | application/json |
