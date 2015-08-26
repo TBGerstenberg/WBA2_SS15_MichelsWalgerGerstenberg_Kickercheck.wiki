@@ -1,3 +1,7 @@
+## Dienstgeber REST API Spezifikation
+
+Der Dienstgeber bietet die Capability zum Organisieren von Turnieren und Einzelmatches unabhängig von der Sportart oder allgemeiner dem Wettkampf. Seine Ressourcen sind daher so gewählt, dass sie das Turnieren und Matches das Mindestmaß an benötigter Information zur Verfügung stellen , ohne zukünftige Dienstnutzer auf einen bestimmten Sport oder Wettkampf einzuschränken.   
+
 **Spezifikation der HTTP Verben und ihrer Semantik**
 
 | Ressource | Verb | URI Template | Semantik | Content Type Req. | Content Type Res. |                                                            
