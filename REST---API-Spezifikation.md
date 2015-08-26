@@ -11,11 +11,12 @@
 |          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches | application/json | application/json |
 |          | POST   | /Match           | Legt ein Match mit der Information Startzeitpunkt und einem Link auf einen bestehenden Austragungsort an | application/json | application/json |
 |          | DELETE | /Match/{MatchId} | Löscht ein Match | - | - |
-| Match(Listenressource) | GET | /Match | Liefert eine Liste aller im System angelegten Matches | - | - |
+| Match(Listenressource) | GET | /Match | Liefert eine Liste aller im System angelegten Matches | - | application/json |
 | Austragungsort | GET | /Austragungsort | Liefert die Repräsentation eines Austragungsortes  | - | application/json |
-|           | PUT | /Austragungsort/{AustragugnsortId} | Ändert die Information einer Lokalität , es können Name und Beschreibung verändert werden | application/json | application/json |
-|           | POST | /Austragungsort | Erzeugt eine Lokalitaet unter Angabe von Name,Kurzbeschreibung und Adresse. Erzeugt außerdem einen Link auf die URI auf welcher dieser Lokalitaet Kickertische hinzugefügt werden können  | application/json | application/json |
-|           | DELETE | /Austragungsort/{AustragungsortId} | Entfernt eine Lokalität samt aller von ihr bereitgestellten Kickertische aus dem System |  - | - |
+|           | PUT | /Austragungsort/{AustragugnsortId} | Ändert die Information eines Austragungsortes , es können Name , Beschreibung und Adresse geändert werden | application/json | application/json |
+|           | POST | /Austragungsort | Erzeugt einen neuen Austragugnsort unter Angabe von Name,Kurzbeschreibung und Adresse. | application/json | application/json |
+|           | DELETE | /Austragungsort/{AustragungsortId} | Entfernt einen Austragungsort aus dem System |  - | - |
+| Austragungsort (Listenressource) | GET | /Austragungsort | Liefert eine Liste aller im System verfügbaren Austragungsorte |  - | application/json |
 | Lokalität Subressource Kickertisch | GET | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Liefert eine Repräsentation eines von der Lokalität mit {LokalitaetId} bereitgestellten Kickertischs | - | application/xml+atom |
 |           | PUT | /Lokalitaet/{LokalitaetId}/Kickertisch/{KickertischId} | Ändert die Information über den Zustand des Kickertischs , Attribute wie Hersteller und Typ können nach dem Anlegen nicht verändert werden | application/xml+atom | application/atom+xml |
 |           | POST | /Lokalitaet/{LokalitaetId}/Kickertisch | Legt einen Kickertisch an und fügt seinen Link in die Repräsentation der Lokalität zu dem er gehört | application/xml+atom | application/xml+atom |
