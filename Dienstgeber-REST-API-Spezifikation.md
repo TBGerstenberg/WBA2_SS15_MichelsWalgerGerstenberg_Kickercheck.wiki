@@ -11,8 +11,8 @@ Der Dienstgeber bietet die Capability zum Organisieren von Turnieren und Einzelm
 |          | PUT    | /Benutzer/{BenutzerId} | Ändern der Informationen eines Benutzers, es muss die gesamte Repräsentation übermittelt werden | application/json | application/json |
 |          | POST   | /Benutzer | Anlegen eines Benutzers , bei Erfolg einen Locationheader mit der URI der neu erzeugten Ressource , sowie einer Repräsentation erhalten | application/json | application/json |
 |          | DELETE | /Benutzer/{BenutzerId} | Löschen eines Benutzers aus dem System | - | - |
-| Benutzer(Listenressource) | GET | /Benutzer | Liefert eine Liste von Links auf alle im System registrierten und öffentlich zugänglichen Benutzer | - | application/json | 
-| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern , der Lokalität in der es stattfindet | - | application/json |
+| Benutzer(Listenressource) | GET | /Benutzer | Liefert eine Liste aller im System registrierten und öffentlich zugänglichen Benutzer | - | application/json | 
+| Match    | GET    | /Match/{MatchId} | Bereitstellung einer Repräsentation eines Matches, beinhaltet Links zu seinen Teilnehmern und dem Austragungort an dem es stattfindet | - | application/json |
 |          | PUT    | /Match/{MatchId} | Ändert die Informationen eines Matches | application/json | application/json |
 |          | POST   | /Match           | Legt ein Match mit der Information Startzeitpunkt und einem Link auf einen bestehenden Austragungsort an | application/json | application/json |
 |          | DELETE | /Match/{MatchId} | Löscht ein Match | - | - |
@@ -22,7 +22,7 @@ Der Dienstgeber bietet die Capability zum Organisieren von Turnieren und Einzelm
 |           | POST | /Austragungsort | Erzeugt einen neuen Austragugnsort unter Angabe von Name,Kurzbeschreibung und Adresse. | application/json | application/json |
 |           | DELETE | /Austragungsort/{AustragungsortId} | Entfernt einen Austragungsort aus dem System |  - | - |
 | Austragungsort (Listenressource) | GET | /Austragungsort | Liefert eine Liste aller im System verfügbaren Austragungsorte |  - | application/json |
-| Turnier | GET | /Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp unterschiedlich viele Links auf Matchressourcen und Teilnehmer | - | application/json |
+| Turnier | GET | /Turnier/{TurnierId} | Liefert eine Repräsentation eines Turniers, beinhaltet je nach Turniertyp  und Teilnehmerzahl unterschiedlich viele Links auf Matchressourcen und Teilnehmer | - | application/json |
 |         | PUT | /Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/json | application/json |
 |         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Beinhaltet Links unter denen dem Turnier Matches und Teilnehmer hinzugefügt werden können  | application/json | application/json |
 |         | DELETE | /Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
