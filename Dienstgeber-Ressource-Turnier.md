@@ -6,7 +6,6 @@
 * Match hinzufügen (Link Element für eine sinnvolle Folgeaktion)
 * Matches (Links auf Matchressourcen)
 * Teilnehmer hinzufügen (Link Element für eine sinnvolle Folgeaktion)
-* Teilnehmer (Links auf Benutzerressourcen)
 * Spielplan 
 * Optional: Austragungsort 
 * Optional: Austragungszeitraum 
@@ -22,4 +21,13 @@ Privates Turnier anlegen - Die Teilnehmer eines privaten Turniers sollen vom Tur
 (Dies wird ohne Authentifizierungssystem zunächst nicht möglich sein ) 
 Die Semantik der Kombination einer TurnierUri mit den HTTP Verben muss aber bei jeder Ausprägung des Turniers erhalten bleiben , vor diesem Hintergrund muss die URI eines privaten Turniers gewünschten Teilnehmern mitgeteilt werden. So ist sichergestellt, dass (wie bei öffentlichen Turnieren auch) nur jene Benutzer Operationen auf einer Turnierinstanz ausführen können, die dessen URI kennen, die Semantik der Verben gegenüber einem öffentlichen Turnier ändert sich jedoch nicht. 
 
-Öffentliches Turnier - Wird ein Turnier beim erstellen als öffentlich gekennzeichnet, so ist es allen Benutzern zugänglich. Der Service wird Möglichkeiten zum Abruf aller verfügbaren Turniere anbieten. 
+Öffentliches Turnier - Wird ein Turnier beim erstellen als öffentlich gekennzeichnet, so ist es allen Benutzern zugänglich. Der Service wird Möglichkeiten zum Abruf aller verfügbaren Turniere anbieten.
+
+**Subressource Teilnehmer**
+Eine collection aller eingetragenen Turnierteilnehmer wurde nicht in die Repräsentation des Turnieres direkt 
+eingefügt, damit die Daten eines Turnieres nicht beim hinzufügen eines Teilnehmers übertragen werden müssen. 
+Sie beinhaltet lediglich Links auf Teilnehmende Benutzer.
+
+**Subressource Matches**
+Eine collection aller Matches des Turnieres wurde ebenfalls als Subressource modelliert.Die Matches eines Turnieres sind ebenfalls Links auf Matchressourcen. Durch die Modellierung als Subressource wird die Zuordnung eines Matches zum übergeordneten Turnier hergestellt, Löschoperationen auf ein Turnier löschen auch alle assoziierten Matches.
+
