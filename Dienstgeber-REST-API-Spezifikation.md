@@ -26,6 +26,9 @@ Der Dienstgeber bietet die Capability zum Organisieren von Turnieren und Einzelm
 |         | PUT | /Turnier/{TurnierId} | Ändert die Informationen eines Turniers wie Typ , Spielerzahl , Austragungszeitraum , sofern das Turnier noch nicht begonnen hat | application/json | application/json |
 |         | POST | /Turniere | Legt ein Turnier unter Angabe seines Typs , seiner Spielerzahl sowie seines Austragungszeitraums an. Beinhaltet Links unter denen dem Turnier Matches und Teilnehmer hinzugefügt werden können  | application/json | application/json |
 |         | DELETE | /Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
-|         | POST | /Turnier/{TurnierId}/Match | Legt ein Match an ,dass zum Turnier mit <TurnierId> gehört | application/json | application/json | 
-|         | PUT | /Turnier/{TurnierId}/Teilnehmer | Fügt dem Turnier mit <TurnierId> einen Teilnehmer hinzu , anders als beim Match wird hier kein neuer Benutzer angelegt, daher wird für diese Operation PUT verwendet | application/json | application/json | 
 | Turnier(Listenressource) | GET | /Turnier/{TurnierId} | Löscht ein angelegtes Turnier aus dem System | - | - | 
+| Turnier Subresource Matchcollection | GET | /Turnier/{TurnierId}/Match | Liefert die Liste aller Matches eines Turnieres | - | application/json | 
+|         | POST | /Turnier/{TurnierId}/Match | Legt ein Match an ,dass zum Turnier mit <TurnierId> gehört | application/json | application/json | 
+| Turnier Subressouce Teilnehmercollection | GET | /Turnier/{TurnierId}/Teilnehmer | Liefert eine Liste aller Eingetragenen Teilnehmer aller Turniere | - | application/json | 
+|         | PUT | /Turnier/{TurnierId}/Teilnehmer | Fügt dem Turnier mit <TurnierId> einen Teilnehmer hinzu , anders als beim Match wird hier kein neuer Benutzer angelegt, daher wird für diese Operation PUT verwendet | application/json | application/json | 
+
