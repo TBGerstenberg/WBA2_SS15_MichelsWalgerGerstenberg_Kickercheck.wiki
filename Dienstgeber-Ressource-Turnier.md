@@ -4,14 +4,13 @@
 * Typ (Gruppenphase , reine K.O Turniere , Liga ..)
 * Sichtbarkeitsmodifikator (ermöglicht den Teilnehmerkreis einzuschränken)
 * Match hinzufügen (Link Element für eine sinnvolle Folgeaktion)
-* Matches (Links auf Matchressourcen)
 * Teilnehmer hinzufügen (Link Element für eine sinnvolle Folgeaktion)
-* Spielplan 
+* Spielplan (beinhaltet je nach Turniertyp unterschiedlich berechnete Spielpläne)
 * Optional: Austragungsort 
 * Optional: Austragungszeitraum 
 
 Ein Turnier ist eine geregelte Abfolge von Matches. Nach Angabe der Rahmenbedingungen wird ein Turnierplan erstellt. 
-Das Turnier ist nach dem anlegen noch nicht mit konkreten Matches ausgestattet, da der Dienstgeber für viele Wettkampfarten verwendbar sein soll , das Posten der Matches (dem erstellten Turnierplan zufolge) wird in die Verantwortung des Dienstnutzers gelegt, der die spezifischen Regeln eines Wettkampfes implementiert. 
+Das Turnier ist nach dem anlegen noch nicht mit konkreten Matches ausgestattet, da der Dienstgeber für viele Wettkampfarten verwendbar sein soll. Das Posten der Matches (dem erstellten Turnierplan zufolge) wird in die Verantwortung des Dienstnutzers gelegt, der die spezifischen Regeln eines Wettkampfes implementiert. 
 In unserem Fall kennt der Dienstnutzer die Regeln eines Kickermatches (bezüglich Teilnehmeranzahl , Teamanzahl , max. Punktestand usw.. ) und postet die Matches eines Turniers mit dieser Konfiguration.
 Das Austragungsort Attribut ist optional gehalten , da in vielen Sportarten ggf. dezentral ausgetragene Turniere sinnvoll erscheinen. Gleiches gilt für den Austragungszeitraum ,der nicht zwingend eingeschränkt sein muss. 
 
