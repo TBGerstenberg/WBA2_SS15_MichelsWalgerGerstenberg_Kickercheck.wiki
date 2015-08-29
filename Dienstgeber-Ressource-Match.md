@@ -2,7 +2,7 @@
 * Teilnehmer (Plural,über Links auf Benutzerressourcen)
 * Austragungsort (Link auf Austragungsortressource)
 * Startzeit (Datum + Uhrzeit)
-* Regelwerk (Feld in das Dienstnutzer spezifische Regeln für ihren Wettkampf einfügen können , hier können zum Beispiel Speier-Team Mappings sowie Spieler-Punktestand Mappings oder die Dauer eines Wettkampfes spezifiziert werden)
+* Regelwerk (Feld in das Dienstnutzer spezifische Regeln für ihren Wettkampf einfügen können)
 * Status 
 
 _Möglicher Status eines Matches :_ 
