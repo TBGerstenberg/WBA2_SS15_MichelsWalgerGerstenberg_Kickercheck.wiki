@@ -14,5 +14,8 @@ Da plain-XML kein hypermediafreundliches Format ist wurde es außerdem mit dem A
 
 **JSON anstatt XML (29.6.15)**
 
-Obwohl die XML-Validierung mittlerweile funktioniert und es so möglich ist, die übertragenen Daten an den Server zu validieren und dem Nutzer so möglichst genaue Fehlermeldungen anzuzeigen, wurde uns Seitens der Betreuer nahegelegt auf JSON umzuschwenken. 
-Die verwendete Datenbank Redis speichert Key-Value Paare und ist somit für Javascript Objekte gedacht. Außerdem können viele verwendete Module nur mit JSON und nicht unmittelbar mit XML arbeiten (Faye). Dadurch waren mit XML Datenhaltung sehr viele Umwandlungen und Parsing-Vorgänge notwendig. Durch Datenhaltung in JSON entfallen diese Umwandlungen.  
+Obwohl die XML-Validierung bereits funktioniert und es so möglich ist, die übertragenen Daten an den Server zu validieren und malformed requests so frühzeitig zu erkennen wurde uns Seitens der Betreuer nahegelegt auf JSON umzuschwenken. 
+Die verwendete Datenbank Redis speichert Key-Value Paare und ist somit auf Javascript Objekte zugeschnitten. Außerdem können viele verwendete Module nur mit JSON und nicht unmittelbar mit XML arbeiten (Faye). Dadurch waren mit XML Datenhaltung sehr viele Umwandlungen und Parsing-Vorgänge notwendig. Durch Datenhaltung in JSON entfallen diese Umwandlungen.Intern werden nun JSON-Strings in Redis eingefügt.
+
+
+
