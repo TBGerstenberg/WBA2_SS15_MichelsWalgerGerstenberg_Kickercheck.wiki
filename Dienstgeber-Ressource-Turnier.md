@@ -26,7 +26,7 @@ Die Semantik der Kombination einer TurnierUri mit den HTTP Verben muss aber bei 
 **Subressource Teilnehmer**
 Eine collection aller eingetragenen Turnierteilnehmer wurde nicht in die Repräsentation des Turnieres direkt 
 eingefügt, damit die Daten eines Turnieres nicht beim hinzufügen eines Teilnehmers übertragen werden müssen. 
-Sie beinhaltet lediglich Links auf Teilnehmende Benutzer.
+Sie beinhaltet lediglich Links auf Teilnehmende Benutzer. So ist sichergestellt, dass die Semantiken der HTTP Verben dem Standard entsprechend implementiert werden können und Operationen wie "add item to collection" nicht als PUT auf die gesamte Turnierressource erfolgen müssen.  
 
 **Subressource Matches**
 Eine collection aller Matches des Turnieres wurde ebenfalls als Subressource modelliert.Die Matches eines Turnieres sind ebenfalls Links auf Matchressourcen. Durch die Modellierung als Subressource wird die Zuordnung eines Matches zum übergeordneten Turnier hergestellt, Löschoperationen auf ein Turnier löschen auch alle assoziierten Matches.
