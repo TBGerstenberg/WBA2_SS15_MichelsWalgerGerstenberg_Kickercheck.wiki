@@ -14,6 +14,10 @@ Welcome to the WBA2SS15MichelsWalgerGerstenberg wiki!
 
 
 
+**Anmerkung:** 
+
+Die XML-Version dieses Projektes(ein früherer Irrweg) befindet sich im Verzeichnis "Kickercheck_legacy_version".
+Die aktuelle Version liegt im Verzeichnis "project Kickercheck"
 
 
 
